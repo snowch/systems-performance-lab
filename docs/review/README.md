@@ -55,7 +55,7 @@ The all-chapter automated browser suite exercises every additional lesson at
 1440×1000 and 390×844, including starter and changed inputs, prediction
 feedback, step controls, incorrect and correct transfer answers, local
 progress, native archive import, the capstone's pre-observation gate and
-both native output-target checks, and full offline reload. Part-ending
+both native output-target checks, and full offline reload. The offline-upgrade regression from merged PR #3 is preserved; it checks that failed refresh leaves the previous complete version usable. Part-ending
 incident hypotheses/reasoning entries in the automated test are **test data,
 not actual learner reasoning**.
 

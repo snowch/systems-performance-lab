@@ -37,7 +37,7 @@ substitutes for mechanism-specific hardware measurements.
 Actual learner pilot, independent human review, reference Pi 5 physical
 verification, selected secondary-target verification and some specialized
 mechanism captures remain pending. See [pilot protocol](docs/PILOT.md),
-[review evidence](docs/review/README.md) and the in-course chapter-by-chapter
+[review evidence](docs/review/README.md), [physical validation protocol](docs/HARDWARE.md) and the in-course chapter-by-chapter
 status matrix. Browser release refers to the usable hardware-free investigations,
 not completed physical validation.
 
