@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "format": "native-probe-v1",
+  "kind": "archived-native",
+  "run_id": "bff79368-dfa7-48b5-974f-60f0a5f7ab81",
+  "workload": "telemetry-native-probes-v1",
+  "probe": "syscall",
+  "source_revision": "sha256:72ee8e06b6d0641de6da2fa2690f473f30c687d1cd062fa27b2a5efbef4d1e0e",
+  "collector_revision": "sha256:09fcc0f5673d73e915a2b1c71bb3e0ea150488af1a2d49119896e6f829d84f79",
+  "support_revision": "sha256:64e1f8894dd3b855facfc1aeae83a8b6caa55482be8fbdc09632f448c90faebf",
+  "collected_at_utc": "2026-12-03T22:19:48.632056+00:00",
+  "input": {
+    "value": 256,
+    "unit": "calls"
+  },
+  "seed": null,
+  "target": {
+    "board": "Unspecified Linux host",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "architecture": "x86_64",
+    "os": "Linux",
+    "kernel": "6.18.64",
+    "logical_cpus": 5
+  },
+  "compiler": {
+    "version": "cc (Debian 14.2.0-19) 14.2.0",
+    "flags": [
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pthread",
+      "-g",
+      "-fno-inline"
+    ]
+  },
+  "clock": {
+    "name": "CLOCK_MONOTONIC",
+    "resolution_ns": 1,
+    "min_observed_step_ns": 59,
+    "origin": "each observation is a duration or relative timestamp; CPU clock and counter units named separately"
+  },
+  "command": "python3 native_probes.py --probe syscall --input 256 --repetitions 5 --output probe.json --cc cc",
+  "tools": {
+    "python": "3.12.14",
+    "perf": null,
+    "objdump": "GNU objdump (GNU Binutils for Debian) 2.44",
+    "vmstat": "vmstat from procps-ng 4.0.4",
+    "pidstat": null,
+    "sar": null,
+    "iostat": null
+  },
+  "events": [],
+  "observations": {},
+  "capabilities": {
+    "event_counting": {
+      "status": "unavailable",
+      "exit_code": 127
+    },
+    "event_sampling": {
+      "status": "unavailable",
+      "exit_code": 127
+    },
+    "hardware_event_counting": {
+      "status": "unavailable",
+      "exit_code": 127
+    },
+    "hardware_event_sampling": {
+      "status": "unavailable",
+      "exit_code": 127
+    },
+    "trace_read": "unavailable",
+    "available_memory_bytes": 18100314112,
+    "disk_free_bytes": 31681175552,
+    "monotonic_timer": "available",
+    "probe_execution": "available"
+  },
+  "units": {
+    "calls": "count",
+    "library_success": "count",
+    "syscall_success": "count",
+    "library_ns": "ns",
+    "explicit_syscall_ns": "ns"
+  },
+  "repetitions": 5,
+  "raw_samples": [
+    {
+      "index": 1,
+      "metrics": {
+        "calls": 256,
+        "library_success": 256,
+        "syscall_success": 256,
+        "library_ns": 5701,
+        "explicit_syscall_ns": 33817
+      }
+    },
+    {
+      "index": 2,
+      "metrics": {
+        "calls": 256,
+        "library_success": 256,
+        "syscall_success": 256,
+        "library_ns": 5683,
+        "explicit_syscall_ns": 34165
+      }
+    },
+    {
+      "index": 3,
+      "metrics": {
+        "calls": 256,
+        "library_success": 256,
+        "syscall_success": 256,
+        "library_ns": 5656,
+        "explicit_syscall_ns": 33991
+      }
+    },
+    {
+      "index": 4,
+      "metrics": {
+        "calls": 256,
+        "library_success": 256,
+        "syscall_success": 256,
+        "library_ns": 5651,
+        "explicit_syscall_ns": 33998
+      }
+    },
+    {
+      "index": 5,
+      "metrics": {
+        "calls": 256,
+        "library_success": 256,
+        "syscall_success": 256,
+        "library_ns": 30725,
+        "explicit_syscall_ns": 34515
+      }
+    }
+  ],
+  "errors": [],
+  "policy": {
+    "warmup": "One discarded invocation; output/counter identities checked before emission.",
+    "starting_state": "Fresh C process or disposable Python sample directory. Ambient host load/cache uncontrolled.",
+    "ordering": "Fixed within-run variant ordering; consecutive independent repetitions, not interleaved A/B.",
+    "normalisation": "Use successful records/bytes/calls in the raw sample; missing metrics are null."
+  },
+  "limitations": [
+    "Native observations on this target only; no reference-board inference.",
+    "Not all modeled mechanisms are instrumented by this probe. Read the lesson-specific scope.",
+    "Counter access/capability varies. Null means unavailable, not zero.",
+    "Timing comparisons are observational; verify starting state, ordering, outputs and compiler code before causal claims."
+  ],
+  "provenance": "Original bounded native run on the Linux x86-64 task host, not a Pi."
+}

@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "format": "native-extension-v1",
+  "kind": "archived-native",
+  "run_id": "ff6017af-0752-4993-a049-a04fcfb9503e",
+  "exercise": "host-survey",
+  "source_revision": "sha256:9ad7f6b5911c548c1237a41f8393c8fc3449fb6b20835b9aff6434ad6bf0067b",
+  "queue_source_revision": "sha256:0e887e98fbb90f08c0898ed99b7b4cb64aafab2cae73abebfd186287863fbd7d",
+  "probe_source_revision": "sha256:72ee8e06b6d0641de6da2fa2690f473f30c687d1cd062fa27b2a5efbef4d1e0e",
+  "collected_at_utc": "2026-12-03T22:21:23.651708+00:00",
+  "target": {
+    "board": "Unspecified Linux host",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "architecture": "x86_64",
+    "os": "Linux",
+    "kernel": "6.18.64"
+  },
+  "input": {
+    "exercise": "host-survey",
+    "cpu_node": null,
+    "remote_node": null
+  },
+  "seed": null,
+  "compiler": {
+    "version": "cc (Debian 14.2.0-19) 14.2.0",
+    "flags": [
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pthread"
+    ]
+  },
+  "clock": {
+    "name": "CLOCK_MONOTONIC",
+    "resolution_ns": 1
+  },
+  "units": {
+    "elapsed_ns": "ns",
+    "stdout": "tool-native text/JSON with tool units",
+    "stderr": "diagnostic text"
+  },
+  "command": "python3 native_extensions.py --exercise host-survey --output extension.json",
+  "tools": {
+    "fio": null,
+    "trace-cmd": null,
+    "bpftrace": null,
+    "numactl": null,
+    "psql": null,
+    "vmstat": "vmstat from procps-ng 4.0.4",
+    "sar": null,
+    "iostat": null
+  },
+  "capabilities": {
+    "trace_read": "unavailable",
+    "available_memory_bytes": 18108833792,
+    "disk_free_bytes": 31681114112,
+    "event_counting": "not-measured",
+    "event_sampling": "not-measured"
+  },
+  "repetitions": 1,
+  "raw_samples": [
+    {
+      "status": "available",
+      "exit_code": 0,
+      "elapsed_ns": 1006038421,
+      "stdout": "procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------\n r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu\n 0  0      0 17763460   3696 227852    0    0     0    16  147    0  0  0 100  0  0  0\n 0  0      0 17763460   3696 227852    0    0     0     0  105   82  0  0 100  0  0  0\n",
+      "stderr": "",
+      "label": "vmstat"
+    },
+    {
+      "label": "sar",
+      "status": "unavailable",
+      "exit_code": 127,
+      "elapsed_ns": null,
+      "stdout": "",
+      "stderr": "sar unavailable"
+    },
+    {
+      "label": "iostat",
+      "status": "unavailable",
+      "exit_code": 127,
+      "elapsed_ns": null,
+      "stdout": "",
+      "stderr": "iostat unavailable"
+    }
+  ],
+  "errors": [
+    "sar: sar unavailable",
+    "iostat: iostat unavailable"
+  ],
+  "policy": {
+    "warmup": "None; one exploratory bounded invocation per variant.",
+    "starting_state": "Fresh disposable file/table/process; file reads after initialization may be warm.",
+    "ordering": "Fixed exploratory ordering; no causal comparison established.",
+    "normalisation": "Read tool units and verified useful work; unavailable is not zero."
+  },
+  "limitations": [
+    "Mechanism-specific optional native extension, not physically validated on reference boards.",
+    "Tool availability/permissions can prevent execution; an unavailable result contains diagnostic text, not measured workload evidence.",
+    "Repeat and interleave controlled variants for causal conclusions; raw output is bounded and may be truncated.",
+    "Trace filters may omit waker events. Histogram counts sleeps, not request completions; reconcile denominator. NUMA policy request is not page-placement verification."
+  ],
+  "provenance": "Actual host-survey tool observations on the Linux task environment; unavailable tools explicitly recorded."
+}

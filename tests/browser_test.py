@@ -48,7 +48,8 @@ def check(browser, url, width, height):
     expect(page.locator(".chapter-list li")).to_have_count(90)
     expect(page.get_by_role("link", name="Capstone incident")).to_be_visible()
     page.get_by_role("link", name="Capstone incident").click()
-    expect(page.get_by_text("Planned — not released")).to_be_visible()
+    expect(page.get_by_role("heading", name="Can you defend a fix for a hidden change?")).to_be_visible()
+    expect(page.locator("#model-run")).to_be_disabled()
     page.goto(url + "#/chapter/1/predict")
     expect(page.get_by_role("heading", name="Three arrivals. One worker.")).to_be_visible()
     # Skip link navigation does not reset the hash route.

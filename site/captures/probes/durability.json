@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "format": "native-probe-v1",
+  "kind": "archived-native",
+  "run_id": "70b27340-6f35-4ffe-98f0-9e0a333c4081",
+  "workload": "telemetry-native-probes-v1",
+  "probe": "durability",
+  "source_revision": "sha256:72ee8e06b6d0641de6da2fa2690f473f30c687d1cd062fa27b2a5efbef4d1e0e",
+  "collector_revision": "sha256:09fcc0f5673d73e915a2b1c71bb3e0ea150488af1a2d49119896e6f829d84f79",
+  "support_revision": "sha256:64e1f8894dd3b855facfc1aeae83a8b6caa55482be8fbdc09632f448c90faebf",
+  "collected_at_utc": "2026-12-03T22:19:51.553527+00:00",
+  "input": {
+    "value": 4,
+    "unit": "records per sync"
+  },
+  "seed": null,
+  "target": {
+    "board": "Unspecified Linux host",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "architecture": "x86_64",
+    "os": "Linux",
+    "kernel": "6.18.64",
+    "logical_cpus": 5
+  },
+  "compiler": {
+    "version": "cc (Debian 14.2.0-19) 14.2.0",
+    "flags": [
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pthread",
+      "-g",
+      "-fno-inline"
+    ]
+  },
+  "clock": {
+    "name": "CLOCK_MONOTONIC",
+    "resolution_ns": 1,
+    "min_observed_step_ns": 59,
+    "origin": "each observation is a duration or relative timestamp; CPU clock and counter units named separately"
+  },
+  "command": "python3 native_probes.py --probe durability --input 4 --repetitions 5 --output probe.json --cc cc",
+  "tools": {
+    "python": "3.12.14",
+    "perf": null,
+    "objdump": "GNU objdump (GNU Binutils for Debian) 2.44",
+    "vmstat": "vmstat from procps-ng 4.0.4",
+    "pidstat": null,
+    "sar": null,
+    "iostat": null
+  },
+  "events": [],
+  "observations": {},
+  "capabilities": {
+    "event_counting": {
+      "status": "unavailable",
+      "exit_code": 127
+    },
+    "event_sampling": {
+      "status": "unavailable",
+      "exit_code": 127
+    },
+    "hardware_event_counting": {
+      "status": "unavailable",
+      "exit_code": 127
+    },
+    "hardware_event_sampling": {
+      "status": "unavailable",
+      "exit_code": 127
+    },
+    "trace_read": "unavailable",
+    "available_memory_bytes": 18105479168,
+    "disk_free_bytes": 31681175552,
+    "monotonic_timer": "available",
+    "probe_execution": "available"
+  },
+  "units": {
+    "records": "count",
+    "useful_bytes": "bytes",
+    "each_syncs": "count",
+    "group_syncs": "count",
+    "each_elapsed_ns": "ns",
+    "group_elapsed_ns": "ns",
+    "group_size": "count"
+  },
+  "repetitions": 5,
+  "raw_samples": [
+    {
+      "index": 1,
+      "metrics": {
+        "records": 32,
+        "useful_bytes": 4096,
+        "each_syncs": 32,
+        "group_syncs": 8,
+        "each_elapsed_ns": 7093895,
+        "group_elapsed_ns": 1996355,
+        "group_size": 4
+      }
+    },
+    {
+      "index": 2,
+      "metrics": {
+        "records": 32,
+        "useful_bytes": 4096,
+        "each_syncs": 32,
+        "group_syncs": 8,
+        "each_elapsed_ns": 6403300,
+        "group_elapsed_ns": 1821735,
+        "group_size": 4
+      }
+    },
+    {
+      "index": 3,
+      "metrics": {
+        "records": 32,
+        "useful_bytes": 4096,
+        "each_syncs": 32,
+        "group_syncs": 8,
+        "each_elapsed_ns": 8871244,
+        "group_elapsed_ns": 2225646,
+        "group_size": 4
+      }
+    },
+    {
+      "index": 4,
+      "metrics": {
+        "records": 32,
+        "useful_bytes": 4096,
+        "each_syncs": 32,
+        "group_syncs": 8,
+        "each_elapsed_ns": 7502578,
+        "group_elapsed_ns": 2845927,
+        "group_size": 4
+      }
+    },
+    {
+      "index": 5,
+      "metrics": {
+        "records": 32,
+        "useful_bytes": 4096,
+        "each_syncs": 32,
+        "group_syncs": 8,
+        "each_elapsed_ns": 7565550,
+        "group_elapsed_ns": 2060199,
+        "group_size": 4
+      }
+    }
+  ],
+  "errors": [],
+  "policy": {
+    "warmup": "One discarded invocation; output/counter identities checked before emission.",
+    "starting_state": "Fresh C process or disposable Python sample directory. Ambient host load/cache uncontrolled.",
+    "ordering": "Fixed within-run variant ordering; consecutive independent repetitions, not interleaved A/B.",
+    "normalisation": "Use successful records/bytes/calls in the raw sample; missing metrics are null."
+  },
+  "limitations": [
+    "Native observations on this target only; no reference-board inference.",
+    "Not all modeled mechanisms are instrumented by this probe. Read the lesson-specific scope.",
+    "Counter access/capability varies. Null means unavailable, not zero.",
+    "Timing comparisons are observational; verify starting state, ordering, outputs and compiler code before causal claims."
+  ],
+  "provenance": "Original bounded native run on the Linux x86-64 task host, not a Pi."
+}

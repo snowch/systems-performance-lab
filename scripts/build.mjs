@@ -2,21 +2,26 @@ import "./generate-manifest.mjs";
 import { readFile, writeFile } from "node:fs/promises";
 import wabtFactory from "wabt";
 const wabt = await wabtFactory();
-const filename = new URL("../site/workload/queue.wat", import.meta.url);
-const mod = wabt.parseWat("queue.wat", await readFile(filename, "utf8"));
-try {
-  mod.resolveNames();
-  mod.validate();
-  const { buffer } = mod.toBinary({
-    canonicalize_lebs: true,
-    write_debug_names: true,
-  });
-  await writeFile(
-    new URL("../site/workload/queue.wasm", import.meta.url),
-    buffer,
+for (const name of ["queue", "checksum"]) {
+  const filename = new URL(
+    "../site/workload/" + name + ".wat",
+    import.meta.url,
   );
-} finally {
-  mod.destroy();
+  const mod = wabt.parseWat(name + ".wat", await readFile(filename, "utf8"));
+  try {
+    mod.resolveNames();
+    mod.validate();
+    const { buffer } = mod.toBinary({
+      canonicalize_lebs: true,
+      write_debug_names: true,
+    });
+    await writeFile(
+      new URL("../site/workload/" + name + ".wasm", import.meta.url),
+      buffer,
+    );
+  } finally {
+    mod.destroy();
+  }
 }
 
 // Pin the exact release of cached app assets; every new release has a new cache.
@@ -29,8 +34,15 @@ async function walk(dir = "") {
     withFileTypes: true,
   })) {
     const path = dir + entry.name;
-    if (entry.isDirectory()) await walk(path + "/");
-    else if (!["sw.js", "asset-manifest.json"].includes(path)) files.push(path);
+    if (entry.isDirectory() && entry.name !== "__pycache__")
+      await walk(path + "/");
+    else if (
+      !entry.isDirectory() &&
+      !["sw.js", "asset-manifest.json"].includes(path) &&
+      !/^workload\/[^/]+\.json$/.test(path) &&
+      !path.endsWith(".pyc")
+    )
+      files.push(path);
   }
 }
 await walk();

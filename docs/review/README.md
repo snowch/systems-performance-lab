@@ -34,9 +34,68 @@ The layout follows the RISC-V Assembly Lab shared design guide at revision `6d1d
 
 The two JSON archives contain original five-repetition native runs from 2026-12-03. Inspect the full native [2 ms capture](../../site/captures/queue-linux.json) and [1 ms capture](../../site/captures/queue-linux-1ms.json). The CPU is an x86-64 Intel Xeon cloud host, Linux 6.18.64, GCC 14.2.0; `perf`/trace access was unavailable. Compiler flags, clock resolution, raw timestamps, acknowledgement, checksums, command, run IDs and capability results are in the files. Source and collector hashes are checked by the unit tests.
 
-## Pending
+## Pending validation
 
 - Real learner pilot on phone and desktop; independent reviewer findings and their resolutions.
 - Published Pages verification after merge (local project-subpath checks have passed).
-- Remaining chapter implementation (chapters 2–90) after pilot and pattern review.
-- Reference Pi 5 capture, physical verification on secondary targets and optional embedded firmware.
+- Mechanism-specific native captures for specialized hardware/tool experiments where the relevant tool or target is unavailable.
+- Reference Pi 5 capture, physical verification on secondary targets and the supplied optional embedded firmware.
+
+## Full course expansion
+
+The user requested continuation through all 90 chapters in the same PR.
+The eleven part modules contain 89 additional original interactive
+investigations, each with a bounded editable input, runnable model, prediction,
+row/diagram navigation, independent feedback, limits, and a native-path
+section. A complete browser route is not a claim that each specialized
+native mechanism has been recorded. The [manifest](../../site/manifest.json)
+and in-course matrix distinguish these states.
+
+The all-chapter automated browser suite exercises every additional lesson at
+1440×1000 and 390×844, including starter and changed inputs, prediction
+feedback, step controls, incorrect and correct transfer answers, local
+progress, native archive import, the capstone's pre-observation gate and
+both native output-target checks, and full offline reload. Part-ending
+incident hypotheses/reasoning entries in the automated test are **test data,
+not actual learner reasoning**.
+
+| Part / investigation | Desktop | Phone |
+| --- | --- | --- |
+| 1 · Ch. 7 Set a service target | [Evidence](chapter-7-1440.png) | [Evidence](chapter-7-390.png) |
+| 2 · Ch. 15 Check Little’s Law | [Evidence](chapter-15-1440.png) | [Evidence](chapter-15-390.png) |
+| 3 · Ch. 24 Track operating conditions | [Evidence](chapter-24-1440.png) | [Evidence](chapter-24-390.png) |
+| 4 · Ch. 27 Associative-cache model | [Evidence](chapter-27-1440.png) | [Evidence](chapter-27-390.png) |
+| 4 · Ch. 33 Memory placement | [Evidence](chapter-33-1440.png) | [Evidence](chapter-33-390.png) |
+| 5 · Ch. 42 Scaling limit | [Evidence](chapter-42-1440.png) | [Evidence](chapter-42-390.png) |
+| 6 · Ch. 51 Async submission | [Evidence](chapter-51-1440.png) | [Evidence](chapter-51-390.png) |
+| 7 · Ch. 58 Connections | [Evidence](chapter-58-1440.png) | [Evidence](chapter-58-390.png) |
+| 8 · Ch. 61 Flame graph model | [Evidence](chapter-61-1440.png) | [Evidence](chapter-61-390.png) |
+| 8 · Ch. 65 Observer effect | [Evidence](chapter-65-1440.png) | [Evidence](chapter-65-390.png) |
+| 9 · Ch. 73 Held-out validation | [Evidence](chapter-73-1440.png) | [Evidence](chapter-73-390.png) |
+| 10 · Ch. 82 Headroom | [Evidence](chapter-82-1440.png) | [Evidence](chapter-82-390.png) |
+| 11 · Ch. 90 Capstone model | [Evidence](chapter-90-1440.png) | [Evidence](chapter-90-390.png) |
+| 11 · Ch. 90 Recorded native capstone | [Evidence](native-chapter-90-1440.png) | [Evidence](native-chapter-90-390.png) |
+
+Additional native views: [CPU count/sampling metadata](native-chapter-17-1440.png),
+[first-touch memory](native-chapter-31-1440.png), [write and sync](native-chapter-43-1440.png),
+[loopback RTT](native-chapter-52-1440.png), [host survey](native-chapter-59-1440.png)
+and [cgroup scope](native-chapter-74-1440.png).
+
+### Fresh evidence and limitations
+
+- The 19 native probe files include five independent repetitions each,
+  exact source and collector hashes, verified outputs, capabilities, units
+  and run IDs. The staged collector adds 24 scheduled request-event rows per
+  repetition, with rejected outcomes explicit and no fabricated timestamps.
+- The specialist host-survey archive contains actual vmstat output and
+  explicit unavailable tool results; no unexecuted perf/fio/bpftrace result
+  is represented as real. The optional specialist runner is supplied for
+  supported targets and its unavailable path is exercised.
+- CI runs every bounded native probe and validates fresh captures. It does
+  not assert absolute duration thresholds or physical reference-board
+  performance.
+- Independent reviewer findings and an actual learner pilot remain unobserved.
+  Raspberry Pi 5, Milk-V Duo and Pico 2 hardware are not available. The optional
+  Pico source is supplied with a pinned SDK build path but is not compiled or
+  claimed physically verified here. The course distinguishes related native
+  probes from mechanism-specific verification everywhere.

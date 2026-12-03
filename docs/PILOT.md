@@ -1,6 +1,6 @@
 # Opening-route pilot and release gate
 
-**Status: pending actual learners.** This is a protocol, not a claimed user study. Automated testing and implementer visual review are separate evidence in [review](review/README.md).
+**Status: pending actual learners.** The user directed work to continue across all 90 browser investigations in the same PR. This does not replace or fabricate the opening-route pilot; incorporate actual learner feedback before claiming full release acceptance. This is a protocol, not a claimed user study. Automated testing and implementer visual review are separate evidence in [review](review/README.md).
 
 Before bulk chapter production, invite the intended learners (basic C and shell literacy, not necessarily a board) to follow the published **Start here** route independently on phone and desktop. Use a fresh browser profile. Do not give hints about which particular tool or timestamp to open for the final incident.
 
@@ -25,4 +25,4 @@ Before bulk chapter production, invite the intended learners (basic C and shell 
 
 ## Acceptance
 
-Without a board and without a facilitator naming which tool to open, can a learner locate the delay, cite quantities and units, and choose a next test that distinguishes explanations? Record the learner's response and any assistance. A checkmark in the browser is not a substitute for this evidence. Review results and update the opening pattern before expanding the other chapters. Keep the issue open while the remaining investigations and hardware verification are pending.
+Without a board and without a facilitator naming which tool to open, can a learner locate the delay, cite quantities and units, and choose a next test that distinguishes explanations? Record the learner's response and any assistance. A checkmark in the browser is not a substitute for this evidence. Review results and update the opening pattern across the released course. Keep physical verification and learner acceptance explicitly pending until real evidence exists.

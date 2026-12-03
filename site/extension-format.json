@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Specialist native extension v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "format",
+    "kind",
+    "run_id",
+    "exercise",
+    "source_revision",
+    "queue_source_revision",
+    "probe_source_revision",
+    "collected_at_utc",
+    "target",
+    "input",
+    "seed",
+    "compiler",
+    "clock",
+    "units",
+    "command",
+    "tools",
+    "capabilities",
+    "repetitions",
+    "raw_samples",
+    "errors",
+    "policy",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "format": { "const": "native-extension-v1" },
+    "kind": { "enum": ["local-native", "archived-native"] },
+    "exercise": {
+      "enum": [
+        "fio-pattern",
+        "fio-depth",
+        "fio-direct",
+        "fio-async",
+        "trace-sched",
+        "bpf-histogram",
+        "bpf-probe",
+        "numa",
+        "postgres-plan",
+        "host-survey"
+      ]
+    },
+    "repetitions": { "const": 1 },
+    "raw_samples": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "status",
+          "exit_code",
+          "elapsed_ns",
+          "stdout",
+          "stderr"
+        ],
+        "properties": {
+          "label": { "type": "string" },
+          "status": { "enum": ["available", "unavailable"] },
+          "exit_code": { "type": "integer", "minimum": 0 },
+          "elapsed_ns": { "type": ["integer", "null"], "minimum": 0 },
+          "stdout": { "type": "string", "maxLength": 60000 },
+          "stderr": { "type": "string", "maxLength": 24000 }
+        }
+      }
+    }
+  }
+}
