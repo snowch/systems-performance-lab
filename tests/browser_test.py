@@ -6,6 +6,7 @@ import http.server
 import json
 import os
 import pathlib
+import shutil
 import tempfile
 import threading
 from playwright.sync_api import sync_playwright, expect
@@ -158,9 +159,56 @@ def check(browser, url, width, height):
     context.close()
     print(f"{width}x{height}: navigation, themes, self-hosted fonts, keyboard, edit/run/step, feedback, import, local state, offline, reset passed")
 
+def check_upgrade(browser, url, site):
+    context = browser.new_context()
+    page = context.new_page()
+    page.goto(url + "#/chapter/1")
+    status = page.locator("#offline-status")
+    page.locator("#offline").click()
+    expect(status).to_contain_text("Offline download complete")
+
+    # Reproduce the opening release's cache layout, which had no pointer.
+    page.evaluate("caches.delete('systems-performance-lab-saved-release')")
+    sw = site / "sw.js"
+    version = json.loads((site / "asset-manifest.json").read_text())["version"]
+    sw.write_text(sw.read_text().replace(version, "test-release-B"))
+    entry = site / "index.html"
+    entry.write_text(entry.read_text().replace("</head>", '<meta name="release-test" content="B"></head>'))
+    page.evaluate("""async () => {
+      const r = await navigator.serviceWorker.ready;
+      const changed = new Promise(resolve => navigator.serviceWorker.addEventListener(
+        'controllerchange', resolve, {once: true}));
+      await r.update();
+      await changed;
+    }""")
+    def check_saved(is_new):
+        context.set_offline(True)
+        page.reload()
+        expect(page.locator("#service")).to_be_visible()
+        assert bool(page.locator('meta[name="release-test"]').count()) == is_new
+        page.locator("#run").click()
+        expect(page.locator("#model-reason")).to_contain_text("R3:")
+        context.set_offline(False)
+
+    check_saved(False)
+    asset = site / "NOTICE.md"
+    backup = asset.read_bytes()
+    asset.unlink()
+    page.locator("#offline").click()
+    expect(status).to_contain_text("failed", ignore_case=True)
+    check_saved(False)
+    asset.write_bytes(backup)
+    page.locator("#offline").click()
+    expect(status).to_contain_text("Offline download complete")
+    check_saved(True)
+    context.close()
+    print("Two-version offline upgrade: prior lesson retained, failed refresh recovered, new release saved")
+
+
 def main():
     with tempfile.TemporaryDirectory(prefix="spl-browser-") as root:
-        pathlib.Path(root, "systems-performance-lab").symlink_to(BASE / "site", target_is_directory=True)
+        site = pathlib.Path(root, "systems-performance-lab")
+        shutil.copytree(BASE / "site", site)
         handler = functools.partial(QuietHandler, directory=root)
         server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
         thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -172,6 +220,7 @@ def main():
                 url = f"http://127.0.0.1:{server.server_port}/systems-performance-lab/"
                 for width,height in ((1440,1000),(390,844)):
                     check(browser,url,width,height)
+                check_upgrade(browser, url, site)
                 browser.close()
         finally:
             server.shutdown()
