@@ -17,7 +17,7 @@ Basic C and shell literacy; no hardware required. The first chapter is usable en
 
 - **Browser:** change `service_ms`, run the bounded deterministic FIFO program compiled to WASM, step backward/forward through its events and check a transfer task. Logical time is not native elapsed time.
 - **Recorded native evidence:** inspect one of two genuine, five-repetition Linux x86-64 captures at the supplied inputs. Raw ns, source digests, capabilities, commands and run IDs are visible. The captures are not Raspberry Pi 5 runs, and their separate configurations are not an interleaved A/B timing claim.
-- **Measure locally:** save [native_queue.c](site/workload/native_queue.c) and [capture.py](site/workload/capture.py) together, run the commands below, import the JSON. No account or upload. Local edits, answers and validated selected capture remain in browser storage and can be reset.
+- **Measure locally:** save [native_queue.c](site/workload/native_queue.c) and [capture.py](site/workload/capture.py) together, run the commands below, import the JSON. No account or upload. Local edits, answers and validated selected capture remain in browser storage and can be reset. The RISC-V Assembly Lab-inspired visual design includes System, Light and Dark themes; your theme choice is saved independently of lesson progress.
 - **Offline:** click **Download for offline use** over HTTPS or localhost and wait for success. The content-versioned service worker caches the complete required set; reload the same course URL in the same browser profile. A new release requires a new explicit download.
 
 ## Local development

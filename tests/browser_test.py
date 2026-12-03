@@ -27,6 +27,22 @@ def check(browser, url, width, height):
     expect(page.get_by_role("heading", name="Find where the time goes.")).to_be_visible()
     expect(page.get_by_role("link", name="All labs and courses")).to_have_attribute("href", "https://snowch.github.io/labs/")
     page.screenshot(path=OUT / f"home-{width}.png", full_page=True)
+    page.locator("#theme").select_option("dark")
+    expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+    expect(page.locator("body")).to_have_css("background-color", "rgb(16, 36, 33)")
+    page.reload()
+    expect(page.locator("#theme")).to_have_value("dark")
+    expect(page.get_by_role("heading", name="Find where the time goes.")).to_be_visible()
+    page.screenshot(path=OUT / f"home-dark-{width}.png", full_page=True)
+    # Explicit light overrides a dark system preference; System follows it.
+    page.emulate_media(color_scheme="dark", reduced_motion="reduce")
+    page.locator("#theme").select_option("light")
+    expect(page.locator("body")).to_have_css("background-color", "rgb(245, 250, 248)")
+    page.locator("#theme").select_option("system")
+    expect(page.locator("body")).to_have_css("background-color", "rgb(16, 36, 33)")
+    page.emulate_media(color_scheme="light", reduced_motion="reduce")
+    expect(page.locator("body")).to_have_css("background-color", "rgb(245, 250, 248)")
+    assert page.evaluate("async () => { await document.fonts.load('17px IBM Plex Sans'); return [...document.fonts].some(f => f.family.includes('IBM Plex Sans') && f.status === 'loaded'); }")
     page.get_by_role("link", name="View contents").click()
     expect(page.locator(".chapter-list li")).to_have_count(90)
     expect(page.get_by_role("link", name="Capstone incident")).to_be_visible()
@@ -63,6 +79,11 @@ def check(browser, url, width, height):
     page.locator("#run").click()
     expect(page.locator("#model-reason")).to_contain_text("R3: 3 − 2 = 0 waiting")
     page.locator("#experiment").screenshot(path=OUT / f"experiment-{width}.png")
+    page.locator("#theme").select_option("dark")
+    expect(page.locator("#model-reason")).to_contain_text("R3: 3 − 2 = 0 waiting")
+    page.locator("#experiment").screenshot(path=OUT / f"experiment-dark-{width}.png")
+    assert page.evaluate("document.documentElement.scrollWidth === innerWidth"), "Dark theme overflow"
+    page.locator("#theme").select_option("system")
     for route in ("#/start", "#/chapter/1/experiment"):
         page.goto(url + route)
     expect(page.locator("#service")).to_have_value("1")
@@ -115,11 +136,16 @@ def check(browser, url, width, height):
     expect(page.locator("#repetition")).to_have_value("2")
     expect(page.locator("#native-feedback")).to_contain_text("Previously passed")
     # Explicit download and then full offline reload of the deep link.
+    page.locator("#theme").select_option("dark")
     page.locator("#offline").click()
     expect(page.locator("#offline-status")).to_contain_text("Offline download complete", timeout=35000)
     context.set_offline(True)
     page.reload()
     expect(page.locator("#service")).to_have_value("1")
+    expect(page.locator("#theme")).to_have_value("dark")
+    expect(page.locator("body")).to_have_css("background-color", "rgb(16, 36, 33)")
+    assert page.evaluate("async () => { await document.fonts.load('17px IBM Plex Sans'); await document.fonts.load('14px IBM Plex Mono'); return ['IBM Plex Sans', 'IBM Plex Mono'].every(name => [...document.fonts].some(f => f.family.includes(name) && f.status === 'loaded')); }"), "Fonts unavailable offline"
+
     page.locator("#run").click()
     expect(page.locator("#model-reason")).to_contain_text("R3: 3")
     page.locator("#load-archive").click()
@@ -127,9 +153,10 @@ def check(browser, url, width, height):
     page.locator("#reset-lesson").click()
     expect(page.locator("#service")).to_have_value("2")
     expect(page.locator("#capture-view")).to_be_hidden()
+    expect(page.locator("#theme")).to_have_value("dark")
     assert not errors, errors
     context.close()
-    print(f"{width}x{height}: navigation, keyboard, edit/run/step, feedback, import, local state, offline, reset passed")
+    print(f"{width}x{height}: navigation, themes, self-hosted fonts, keyboard, edit/run/step, feedback, import, local state, offline, reset passed")
 
 def main():
     with tempfile.TemporaryDirectory(prefix="spl-browser-") as root:

@@ -5,6 +5,11 @@ export const lesson1 = `
   <p class="lead">The collector receives a record, waits for a worker, transforms the record, then acknowledges it. A slow request might spend most of its life before the worker even starts. Find out which.</p>
   <div class="actions"><span class="badge model">Deterministic WASM model</span><span class="badge native">Recorded Linux evidence</span><span class="badge">Pi 5 verification pending</span></div>
 </div>
+<nav class="lesson-stops" aria-label="Lesson stops">
+  <strong>On this page</strong>
+  <ol><li><a href="#/chapter/1/predict">Prediction</a></li><li><a href="#/chapter/1/experiment">Experiment</a></li><li><a href="#/chapter/1/transfer">Independent diagnosis</a></li><li><a href="#/chapter/1/native">Native evidence</a></li><li><a href="#/chapter/1/complete">Takeaway</a></li></ol>
+
+</nav>
 <div class="lesson-layout">
 <div class="lesson-main">
 <section id="predict" class="panel">
@@ -24,20 +29,22 @@ export const lesson1 = `
   <div class="eyebrow">02 · Run, inspect, change</div>
   <h2>Step through the collector</h2>
   <p>Run unchanged first. Look at <strong>request 3</strong> in the output table. Then change only <strong>service_ms</strong> from 2 to 1 and run again. The input is passed to the complete WebAssembly program linked below; the annotated equivalent shows its three operations. All times here are logical model ms, not timing of your browser or hardware.</p>
+  <div class="experiment-workbench">
   <div class="editor">
-    <label for="service">Editable field: service_ms (logical ms)</label>
+    <div class="workbench-heading"><strong>Queue program</strong><span class="badge">WebAssembly</span></div>
+    <div class="input-block"><label for="service">Editable field: service_ms (logical ms)</label>
     <input id="service" type="number" min="1" max="100" step="1" inputmode="numeric" aria-describedby="service-help"><button class="secondary" id="reset-input">Reset input</button>
-    <p id="service-help" class="hint">Whole numbers 1–100. Three fixed arrivals; one worker; no scheduler, network or disk.</p>
+    <p id="service-help" class="hint">Whole numbers 1–100. Three fixed arrivals; one worker; no scheduler, network or disk.</p></div>
     <div class="code code-annotated" aria-label="Annotated equivalent of the queue program">
-      <span class="code-line" id="line-config">service_ms = <span id="code-service">2</span>;</span>
-      <span class="code-line">worker_free = 0;</span>
-      <span class="code-line">for (i = 0; i &lt; 3; i++) {</span>
-      <span class="code-line" id="line-arrival">  arrival = i; // record received</span>
-      <span class="code-line" id="line-start">  start = max(arrival, worker_free);</span>
-      <span class="code-line" id="line-finish">  finish = start + service_ms;</span>
-      <span class="code-line">  worker_free = finish; // instant ack</span>
-      <span class="code-line">  emit(i + 1, arrival, start, finish);</span>
-      <span class="code-line">}</span>
+      <span class="code-line" id="line-config"><span class="code-text">service_ms = <span id="code-service">2</span>;</span></span>
+      <span class="code-line"><span class="code-text">worker_free = 0;</span></span>
+      <span class="code-line"><span class="code-text">for (i = 0; i &lt; 3; i++) {</span></span>
+      <span class="code-line" id="line-arrival"><span class="code-text">  arrival = i; // record received</span></span>
+      <span class="code-line" id="line-start"><span class="code-text">  start = max(arrival, worker_free);</span></span>
+      <span class="code-line" id="line-finish"><span class="code-text">  finish = start + service_ms;</span></span>
+      <span class="code-line"><span class="code-text">  worker_free = finish; // instant ack</span></span>
+      <span class="code-line"><span class="code-text">  emit(i + 1, arrival, start, finish);</span></span>
+      <span class="code-line"><span class="code-text">}</span></span>
     </div>
     <details><summary>Read the complete compiled program (WebAssembly text)</summary><pre class="code" id="wasm-source">Loading…</pre><a href="workload/queue.wat" download>Download queue.wat</a> · <a href="workload/queue.wasm" download>Download queue.wasm</a></details>
     <div class="actions runbar"><button id="run">Run queue</button><button id="cancel" class="secondary" disabled>Cancel run</button></div>
@@ -55,6 +62,7 @@ export const lesson1 = `
       </div>
       <p id="model-reason" class="note"></p>
     </div>
+  </div>
   </div>
   <details><summary>Worked reasoning: why waiting changes</summary><p>With 2 ms of service, worker availability moves from 0 to 2 to 4. Starts are 0, 2, 4; finishes are 2, 4, 6. R3 waited 4 − 2 = 2 ms and spent 6 − 2 = 4 ms end to end. The service decreased to 1 ms: availability becomes 0, 1, 2, so R3 starts on arrival at 2, finishes at 3 and waits 0. The arrival spacing now matches the service time.</p><p>Use the identity <strong>finish − arrival = (start − arrival) + (finish − start)</strong>. Acknowledgement is instantaneous in the model; real acknowledgements may have further delay.</p></details>
 </section>
@@ -134,9 +142,5 @@ python3 capture.py --service-ms 1 --repetitions 5 --output queue-1ms.json</pre>
 </section>
 <div class="lesson-nav"><a class="button secondary" href="#/start">← Start here</a><a class="button secondary" href="#/contents">All chapters →</a></div>
 </div>
-<aside class="sidebar panel" aria-label="Lesson stops">
-  <div class="eyebrow">On this page</div>
-  <ol><li><a href="#/chapter/1/predict">Prediction</a></li><li><a href="#/chapter/1/experiment">Experiment</a></li><li><a href="#/chapter/1/transfer">Independent diagnosis</a></li><li><a href="#/chapter/1/native">Native evidence</a></li><li><a href="#/chapter/1/complete">Takeaway</a></li></ol>
-  <p class="muted">Prerequisite: basic C and shell literacy. No board necessary.</p>
-</aside>
+
 </div>`;
