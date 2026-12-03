@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "kind": "archived-native",
+  "run_id": "3c27b409-8499-4348-a741-dc1add74831c",
+  "workload": "telemetry-fifo-v1",
+  "source_revision": "sha256:0e887e98fbb90f08c0898ed99b7b4cb64aafab2cae73abebfd186287863fbd7d",
+  "collector_revision": "sha256:64e1f8894dd3b855facfc1aeae83a8b6caa55482be8fbdc09632f448c90faebf",
+  "collected_at_utc": "2026-12-03T15:17:15.121755+00:00",
+  "input": {
+    "service_ms": 2,
+    "scheduled_arrivals_ms": [
+      0,
+      1,
+      2
+    ]
+  },
+  "seed": null,
+  "target": {
+    "board": "Unspecified Linux host",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "architecture": "x86_64",
+    "os": "Linux",
+    "kernel": "6.18.64",
+    "logical_cpus": 5
+  },
+  "compiler": {
+    "version": "cc (Debian 14.2.0-19) 14.2.0",
+    "flags": [
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pthread"
+    ]
+  },
+  "clock": {
+    "name": "CLOCK_MONOTONIC",
+    "resolution_ns": 1,
+    "origin": "producer epoch; each repetition has its own epoch",
+    "min_observed_step_ns": 60
+  },
+  "command": "python3 capture.py --service-ms 2 --repetitions 5 --output queue.json --cc cc",
+  "tools": {
+    "python": "3.12.14",
+    "perf": null
+  },
+  "events": [
+    {
+      "name": "task-clock",
+      "status": "unavailable",
+      "value": null
+    },
+    {
+      "name": "cpu-clock samples",
+      "status": "unavailable",
+      "value": null
+    }
+  ],
+  "capabilities": {
+    "event_counting": {
+      "status": "unavailable",
+      "exit_code": 127
+    },
+    "event_sampling": {
+      "status": "unavailable",
+      "exit_code": 127
+    },
+    "hardware_event_counting": {
+      "status": "unavailable",
+      "exit_code": 127
+    },
+    "hardware_event_sampling": {
+      "status": "unavailable",
+      "exit_code": 127
+    },
+    "trace_read": "unavailable",
+    "available_memory_bytes": 18116521984,
+    "disk_free_bytes": 31708241920,
+    "monotonic_timer": "available",
+    "pthread": "available"
+  },
+  "units": {
+    "timestamps": "ns",
+    "service_input": "ms",
+    "checksum": "dimensionless"
+  },
+  "repetitions": 5,
+  "raw_samples": [
+    {
+      "index": 1,
+      "rows": [
+        {
+          "id": 1,
+          "arrival": 129004,
+          "start": 1811804,
+          "finish": 3900720,
+          "ack": 3900831,
+          "checksum": 40
+        },
+        {
+          "id": 2,
+          "arrival": 1075124,
+          "start": 3901131,
+          "finish": 6205302,
+          "ack": 6205372,
+          "checksum": 57
+        },
+        {
+          "id": 3,
+          "arrival": 2356823,
+          "start": 6205653,
+          "finish": 8656480,
+          "ack": 8656590,
+          "checksum": 74
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "rows": [
+        {
+          "id": 1,
+          "arrival": 78905,
+          "start": 105601,
+          "finish": 2184461,
+          "ack": 2184562,
+          "checksum": 40
+        },
+        {
+          "id": 2,
+          "arrival": 1072906,
+          "start": 2184882,
+          "finish": 4259393,
+          "ack": 4259426,
+          "checksum": 57
+        },
+        {
+          "id": 3,
+          "arrival": 2075005,
+          "start": 4259513,
+          "finish": 6336975,
+          "ack": 6337057,
+          "checksum": 74
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "rows": [
+        {
+          "id": 1,
+          "arrival": 78647,
+          "start": 104873,
+          "finish": 2178878,
+          "ack": 2178984,
+          "checksum": 40
+        },
+        {
+          "id": 2,
+          "arrival": 1074676,
+          "start": 2179226,
+          "finish": 4250736,
+          "ack": 4250759,
+          "checksum": 57
+        },
+        {
+          "id": 3,
+          "arrival": 2072215,
+          "start": 4250817,
+          "finish": 6326084,
+          "ack": 6326164,
+          "checksum": 74
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "rows": [
+        {
+          "id": 1,
+          "arrival": 84005,
+          "start": 111392,
+          "finish": 2189035,
+          "ack": 2189082,
+          "checksum": 40
+        },
+        {
+          "id": 2,
+          "arrival": 1072553,
+          "start": 2189204,
+          "finish": 4268843,
+          "ack": 4268865,
+          "checksum": 57
+        },
+        {
+          "id": 3,
+          "arrival": 2072721,
+          "start": 4268952,
+          "finish": 6345517,
+          "ack": 6345540,
+          "checksum": 74
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "rows": [
+        {
+          "id": 1,
+          "arrival": 79898,
+          "start": 105907,
+          "finish": 2177379,
+          "ack": 2177486,
+          "checksum": 40
+        },
+        {
+          "id": 2,
+          "arrival": 1073741,
+          "start": 2177829,
+          "finish": 4250884,
+          "ack": 4250915,
+          "checksum": 57
+        },
+        {
+          "id": 3,
+          "arrival": 2074288,
+          "start": 4251001,
+          "finish": 6324749,
+          "ack": 6324830,
+          "checksum": 74
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "policy": {
+    "warmup": "One discarded invocation at requested service plus output checks at 1 and 2 ms",
+    "starting_state": "Fresh process per run; ambient host load uncontrolled",
+    "ordering": "Single configuration, consecutive runs; not an A/B comparison",
+    "normalisation": "Per-request finish minus arrival; never interpret elapsed service as CPU time"
+  },
+  "limitations": [
+    "Timer scheduling, lock acquisition and host contention affect actual times.",
+    "Worker includes deliberate sleep; acknowledgement is in-process only.",
+    "Software clock-event probes and hardware cycles probes are separate. No event count or sample is measured in the request runs.",
+    "Timer minimum observed step includes Python call overhead; nominal resolution is from clock_getres.",
+    "Captures contain no hostname or IP address. Pi 5 verification pending."
+  ],
+  "provenance": "Original capture of this repository workload, run in a Linux cloud environment; not a Raspberry Pi."
+}
