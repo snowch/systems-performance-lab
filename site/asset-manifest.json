@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "version": "e51c47b45b7fa6f6",
+  "sha256": {
+    "NOTICE.md": "63d11cfdd5b2bf4c4d6a2b16cd9b9d32ecffbbbbc594761e0357bab46a1ae359",
+    "assets/app.mjs": "4d5be8a274539336288dcb441a4e020a5d0afdbb8c02e813c23a2eadf8f21540",
+    "assets/capture.mjs": "60523d26ef9d4cc6eb106f133d0c216143b8a9daf0de36d11363d06e1b6c8ed2",
+    "assets/icon.svg": "69e6ae44b67a6c4a10d45d15c58072faff349cb862b12a829acfefb7aeabb9dd",
+    "assets/lesson1.mjs": "496464df7b7891310342ab182a4b57dbe2a09f214133e48e8899de86ca044d8e",
+    "assets/queue.mjs": "02365aceca1b98da029dac596d8098f645bc971524d11efc7eeb6b6cc7d9a292",
+    "assets/runner.mjs": "5da65ba64d9e91e93fa3849118b29475bca7136c638bccc8919494d1d8a63e25",
+    "assets/state.mjs": "b7452f4ae1072449cefcc9c5e41e2c77131ab753abf0c7c00bd8f64be153c699",
+    "assets/style.css": "1f2d425a15ea14dfc3897d41de6a22029970ff48453ebf1fc7632d9f48a1175f",
+    "assets/worker.mjs": "43cb6a4da469b913cceab5272c35791caebd34dcd4d15c1749f2089f5e159a14",
+    "captured-run-format.json": "816c087085872affe4b88fe0af28b8192e4f3b84d524327eac85ea3c0f97de21",
+    "captures/queue-linux-1ms.json": "16f6f83cfc4b70ef06b74f07ab41af5f8dd960345a4a961153406e8c57a53b80",
+    "captures/queue-linux.json": "08b94c64bd2200cea88929929ad243b1864314937274c6d565d4b91de67768e8",
+    "index.html": "73304ef5f259c917a0086fca8ccceba69b331fce596e4216d21d02bde97b91b5",
+    "licenses/WABT-LICENSE.txt": "1d2c1da880eb3805f6033e90d80205a8e44e826c5747ecf23853f4a33e909850",
+    "manifest.json": "4517d31451adec6ac447f9e4b00aff03e6498423803ad9193069ce36d9d679b6",
+    "workload/capture.py": "64e1f8894dd3b855facfc1aeae83a8b6caa55482be8fbdc09632f448c90faebf",
+    "workload/native_queue.c": "0e887e98fbb90f08c0898ed99b7b4cb64aafab2cae73abebfd186287863fbd7d",
+    "workload/queue.wasm": "2b59553134c54a7e810dd6e341957740542ac9f40219185994ee8c654809bbd3",
+    "workload/queue.wat": "e9836fcaab817fd0ab5466269dbd28e696305e1d92de771931617e7371b40a03"
+  }
+}

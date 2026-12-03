@@ -1,0 +1,2365 @@
+{
+  "schemaVersion": 1,
+  "chapters": [
+    {
+      "id": 1,
+      "part": 1,
+      "partTitle": "Follow one request",
+      "title": "Trace a request",
+      "objective": "Follow arrival, start, completion and acknowledgement through a telemetry collector.",
+      "route": "#/chapter/1",
+      "prerequisites": [
+        "Basic C and shell literacy"
+      ],
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "service_ms",
+          "default": 2,
+          "min": 1,
+          "max": 100,
+          "units": "logical ms"
+        }
+      ],
+      "evidenceTypes": [
+        "deterministic-wasm-model",
+        "archived-native",
+        "local-native",
+        "illustrative-model"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux with POSIX threads and monotonic clock"
+      ],
+      "acceptanceChecks": [
+        "Default starts 0,2,4 and finishes 2,4,6",
+        "Edited 1 ms finishes third at 3",
+        "Timeline forward/back aligns row and operation",
+        "Native raw timestamps and metadata validate",
+        "Independent assessment explains queue versus internal wait"
+      ],
+      "verification": {
+        "browser": "implemented",
+        "capture": "available — Linux x86_64",
+        "nativeRunner": "implemented",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 2,
+      "part": 1,
+      "partTitle": "Follow one request",
+      "title": "Account for time",
+      "objective": "Compute waiting and service from event timestamps.",
+      "route": "#/chapter/2",
+      "prerequisites": [
+        1
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Compute waiting and service from event timestamps."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 3,
+      "part": 1,
+      "partTitle": "Follow one request",
+      "title": "Count useful work",
+      "objective": "Reconcile arrivals, completions, errors and outstanding requests.",
+      "route": "#/chapter/3",
+      "prerequisites": [
+        2
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Reconcile arrivals, completions, errors and outstanding requests."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 4,
+      "part": 1,
+      "partTitle": "Follow one request",
+      "title": "Read the tail",
+      "objective": "Compare equal medians with different p99.",
+      "route": "#/chapter/4",
+      "prerequisites": [
+        3
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Compare equal medians with different p99."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 5,
+      "part": 1,
+      "partTitle": "Follow one request",
+      "title": "Find saturation",
+      "objective": "Increase offered load and identify the first growing queue.",
+      "route": "#/chapter/5",
+      "prerequisites": [
+        4
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Increase offered load and identify the first growing queue."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 6,
+      "part": 1,
+      "partTitle": "Follow one request",
+      "title": "Triage an incident",
+      "objective": "Use request and resource signals to choose a test.",
+      "route": "#/chapter/6",
+      "prerequisites": [
+        5
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Use request and resource signals to choose a test."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 7,
+      "part": 1,
+      "partTitle": "Follow one request",
+      "title": "Set a service target",
+      "objective": "Specify a percentile, load, interval and acceptable loss.",
+      "route": "#/chapter/7",
+      "prerequisites": [
+        6
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Specify a percentile, load, interval and acceptable loss."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 8,
+      "part": 2,
+      "partTitle": "Trust an experiment",
+      "title": "Know the target",
+      "objective": "Run a checksum in WASM and native C; identify portable observations.",
+      "route": "#/chapter/8",
+      "prerequisites": [
+        7
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Run a checksum in WASM and native C; identify portable observations."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 9,
+      "part": 2,
+      "partTitle": "Trust an experiment",
+      "title": "Measure the clock",
+      "objective": "Estimate timer resolution and measurement overhead.",
+      "route": "#/chapter/9",
+      "prerequisites": [
+        8
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Estimate timer resolution and measurement overhead."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 10,
+      "part": 2,
+      "partTitle": "Trust an experiment",
+      "title": "Keep work observable",
+      "objective": "Inspect generated code for eliminated work.",
+      "route": "#/chapter/10",
+      "prerequisites": [
+        9
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Inspect generated code for eliminated work."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 11,
+      "part": 2,
+      "partTitle": "Trust an experiment",
+      "title": "Control starting state",
+      "objective": "Compare cold, warm-up and steady-state work.",
+      "route": "#/chapter/11",
+      "prerequisites": [
+        10
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Compare cold, warm-up and steady-state work."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 12,
+      "part": 2,
+      "partTitle": "Trust an experiment",
+      "title": "Repeat fairly",
+      "objective": "Interleave A/B runs and expose drift.",
+      "route": "#/chapter/12",
+      "prerequisites": [
+        11
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Interleave A/B runs and expose drift."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 13,
+      "part": 2,
+      "partTitle": "Trust an experiment",
+      "title": "Quantify uncertainty",
+      "objective": "Report effect, spread, count and uncertainty.",
+      "route": "#/chapter/13",
+      "prerequisites": [
+        12
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Report effect, spread, count and uncertainty."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 14,
+      "part": 2,
+      "partTitle": "Trust an experiment",
+      "title": "Audit arrivals",
+      "objective": "Compare scheduled and actual starts.",
+      "route": "#/chapter/14",
+      "prerequisites": [
+        13
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Compare scheduled and actual starts."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 15,
+      "part": 2,
+      "partTitle": "Trust an experiment",
+      "title": "Check Little’s Law",
+      "objective": "Reconcile occupancy, arrival rate and residence time.",
+      "route": "#/chapter/15",
+      "prerequisites": [
+        14
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Reconcile occupancy, arrival rate and residence time."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 16,
+      "part": 3,
+      "partTitle": "Explain CPU time",
+      "title": "Find the busy thread",
+      "objective": "Compare thread execution time and elapsed time.",
+      "route": "#/chapter/16",
+      "prerequisites": [
+        15
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Compare thread execution time and elapsed time."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 17,
+      "part": 3,
+      "partTitle": "Explain CPU time",
+      "title": "Count cycles and instructions",
+      "objective": "Normalise perf stat totals by completed records.",
+      "route": "#/chapter/17",
+      "prerequisites": [
+        16
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Normalise perf stat totals by completed records."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 18,
+      "part": 3,
+      "partTitle": "Explain CPU time",
+      "title": "Locate hot code",
+      "objective": "Use perf record and report to identify a hot call path.",
+      "route": "#/chapter/18",
+      "prerequisites": [
+        17
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Use perf record and report to identify a hot call path."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 19,
+      "part": 3,
+      "partTitle": "Explain CPU time",
+      "title": "Read the generated loop",
+      "objective": "Connect annotated instructions to source and compiler flags.",
+      "route": "#/chapter/19",
+      "prerequisites": [
+        18
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Connect annotated instructions to source and compiler flags."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 20,
+      "part": 3,
+      "partTitle": "Explain CPU time",
+      "title": "Expose dependencies",
+      "objective": "Compare independent accumulators and a dependent chain.",
+      "route": "#/chapter/20",
+      "prerequisites": [
+        19
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Compare independent accumulators and a dependent chain."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 21,
+      "part": 3,
+      "partTitle": "Explain CPU time",
+      "title": "Explore out-of-order execution",
+      "objective": "Step a pipeline and test a qualitative prediction.",
+      "route": "#/chapter/21",
+      "prerequisites": [
+        20
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Step a pipeline and test a qualitative prediction."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 22,
+      "part": 3,
+      "partTitle": "Explain CPU time",
+      "title": "Change branch predictability",
+      "objective": "Hold useful work constant and verify the branch.",
+      "route": "#/chapter/22",
+      "prerequisites": [
+        21
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Hold useful work constant and verify the branch."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 23,
+      "part": 3,
+      "partTitle": "Explain CPU time",
+      "title": "Vectorise a loop",
+      "objective": "Compare scalar and SIMD results and cost per element.",
+      "route": "#/chapter/23",
+      "prerequisites": [
+        22
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Compare scalar and SIMD results and cost per element."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 24,
+      "part": 3,
+      "partTitle": "Explain CPU time",
+      "title": "Track operating conditions",
+      "objective": "Record frequency and temperature with sustained load.",
+      "route": "#/chapter/24",
+      "prerequisites": [
+        23
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Record frequency and temperature with sustained load."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 25,
+      "part": 4,
+      "partTitle": "Follow data through memory",
+      "title": "Walk a cache line",
+      "objective": "Vary stride at equal useful work.",
+      "route": "#/chapter/25",
+      "prerequisites": [
+        24
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Vary stride at equal useful work."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 26,
+      "part": 4,
+      "partTitle": "Follow data through memory",
+      "title": "Grow the working set",
+      "objective": "Sweep footprint and identify changes in access cost.",
+      "route": "#/chapter/26",
+      "prerequisites": [
+        25
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Sweep footprint and identify changes in access cost."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 27,
+      "part": 4,
+      "partTitle": "Follow data through memory",
+      "title": "Create a conflict",
+      "objective": "Vary cache associativity and classify misses.",
+      "route": "#/chapter/27",
+      "prerequisites": [
+        26
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Vary cache associativity and classify misses."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 28,
+      "part": 4,
+      "partTitle": "Follow data through memory",
+      "title": "Separate latency from bandwidth",
+      "objective": "Compare dependent pointer chasing with independent reads.",
+      "route": "#/chapter/28",
+      "prerequisites": [
+        27
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Compare dependent pointer chasing with independent reads."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 29,
+      "part": 4,
+      "partTitle": "Follow data through memory",
+      "title": "Test prefetching",
+      "objective": "Shuffle access order at constant footprint.",
+      "route": "#/chapter/29",
+      "prerequisites": [
+        28
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Shuffle access order at constant footprint."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 30,
+      "part": 4,
+      "partTitle": "Follow data through memory",
+      "title": "Translate a page",
+      "objective": "Vary pages touched while controlling cache footprint.",
+      "route": "#/chapter/30",
+      "prerequisites": [
+        29
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Vary pages touched while controlling cache footprint."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 31,
+      "part": 4,
+      "partTitle": "Follow data through memory",
+      "title": "Touch fresh memory",
+      "objective": "Compare allocation, first write, repeat pass and faults.",
+      "route": "#/chapter/31",
+      "prerequisites": [
+        30
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Compare allocation, first write, repeat pass and faults."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 32,
+      "part": 4,
+      "partTitle": "Follow data through memory",
+      "title": "Observe memory pressure",
+      "objective": "Bound memory and observe residency, reclaim and swap.",
+      "route": "#/chapter/32",
+      "prerequisites": [
+        31
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Bound memory and observe residency, reclaim and swap."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 33,
+      "part": 4,
+      "partTitle": "Follow data through memory",
+      "title": "Change memory placement",
+      "objective": "Verify page size and compare local and remote NUMA memory.",
+      "route": "#/chapter/33",
+      "prerequisites": [
+        32
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Verify page size and compare local and remote NUMA memory."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 34,
+      "part": 5,
+      "partTitle": "Find time spent waiting",
+      "title": "Cross into the kernel",
+      "objective": "Compare a syscall with a library or vDSO path.",
+      "route": "#/chapter/34",
+      "prerequisites": [
+        33
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Compare a syscall with a library or vDSO path."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 35,
+      "part": 5,
+      "partTitle": "Find time spent waiting",
+      "title": "Wait while runnable",
+      "objective": "Measure wake-up to scheduled execution.",
+      "route": "#/chapter/35",
+      "prerequisites": [
+        34
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Measure wake-up to scheduled execution."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 36,
+      "part": 5,
+      "partTitle": "Find time spent waiting",
+      "title": "Hand work to another thread",
+      "objective": "Decompose signalling, scheduling and execution.",
+      "route": "#/chapter/36",
+      "prerequisites": [
+        35
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Decompose signalling, scheduling and execution."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 37,
+      "part": 5,
+      "partTitle": "Find time spent waiting",
+      "title": "Follow a blocked task",
+      "objective": "Identify the wait and wake event.",
+      "route": "#/chapter/37",
+      "prerequisites": [
+        36
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Identify the wait and wake event."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 38,
+      "part": 5,
+      "partTitle": "Find time spent waiting",
+      "title": "Share a cache line",
+      "objective": "Compare adjacent and padded counters.",
+      "route": "#/chapter/38",
+      "prerequisites": [
+        37
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Compare adjacent and padded counters."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 39,
+      "part": 5,
+      "partTitle": "Find time spent waiting",
+      "title": "Publish a result safely",
+      "objective": "Compare correct atomic communication strategies.",
+      "route": "#/chapter/39",
+      "prerequisites": [
+        38
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Compare correct atomic communication strategies."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 40,
+      "part": 5,
+      "partTitle": "Find time spent waiting",
+      "title": "Queue behind a lock",
+      "objective": "Vary critical-section duration and measure wait.",
+      "route": "#/chapter/40",
+      "prerequisites": [
+        39
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Vary critical-section duration and measure wait."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 41,
+      "part": 5,
+      "partTitle": "Find time spent waiting",
+      "title": "Account for interrupt work",
+      "objective": "Correlate interrupts and application latency.",
+      "route": "#/chapter/41",
+      "prerequisites": [
+        40
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Correlate interrupts and application latency."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 42,
+      "part": 5,
+      "partTitle": "Find time spent waiting",
+      "title": "Find the scaling limit",
+      "objective": "Sweep workers and test Amdahl’s prediction.",
+      "route": "#/chapter/42",
+      "prerequisites": [
+        41
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Sweep workers and test Amdahl’s prediction."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 43,
+      "part": 6,
+      "partTitle": "Follow a write to storage",
+      "title": "Trace an acknowledgement",
+      "objective": "Distinguish write return and durability request.",
+      "route": "#/chapter/43",
+      "prerequisites": [
+        42
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Distinguish write return and durability request."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 44,
+      "part": 6,
+      "partTitle": "Follow a write to storage",
+      "title": "Vary access pattern",
+      "objective": "Compare bounded file-backed fio jobs at matched size.",
+      "route": "#/chapter/44",
+      "prerequisites": [
+        43
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Compare bounded file-backed fio jobs at matched size."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 45,
+      "part": 6,
+      "partTitle": "Follow a write to storage",
+      "title": "Increase queue depth",
+      "objective": "Find the IOPS plateau and rising p99.",
+      "route": "#/chapter/45",
+      "prerequisites": [
+        44
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Find the IOPS plateau and rising p99."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 46,
+      "part": 6,
+      "partTitle": "Follow a write to storage",
+      "title": "Read the same file twice",
+      "objective": "Use process and device counters to identify caching.",
+      "route": "#/chapter/46",
+      "prerequisites": [
+        45
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Use process and device counters to identify caching."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 47,
+      "part": 6,
+      "partTitle": "Follow a write to storage",
+      "title": "Compare direct and buffered I/O",
+      "objective": "Verify alignment and support at equal bytes.",
+      "route": "#/chapter/47",
+      "prerequisites": [
+        46
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Verify alignment and support at equal bytes."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 48,
+      "part": 6,
+      "partTitle": "Follow a write to storage",
+      "title": "Pay for metadata",
+      "objective": "Compare many small files and packed records.",
+      "route": "#/chapter/48",
+      "prerequisites": [
+        47
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Compare many small files and packed records."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 49,
+      "part": 6,
+      "partTitle": "Follow a write to storage",
+      "title": "Change durability policy",
+      "objective": "Vary fsync frequency and identify durable acknowledgements.",
+      "route": "#/chapter/49",
+      "prerequisites": [
+        48
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Vary fsync frequency and identify durable acknowledgements."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 50,
+      "part": 6,
+      "partTitle": "Follow a write to storage",
+      "title": "Observe writeback",
+      "objective": "Relate dirty pages to foreground stalls.",
+      "route": "#/chapter/50",
+      "prerequisites": [
+        49
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Relate dirty pages to foreground stalls."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 51,
+      "part": 6,
+      "partTitle": "Follow a write to storage",
+      "title": "Submit asynchronously",
+      "objective": "Compare sync and io_uring at matched concurrency.",
+      "route": "#/chapter/51",
+      "prerequisites": [
+        50
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Compare sync and io_uring at matched concurrency."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 52,
+      "part": 7,
+      "partTitle": "Follow a message across a network",
+      "title": "Establish loopback cost",
+      "objective": "Separate application cost from physical link effects.",
+      "route": "#/chapter/52",
+      "prerequisites": [
+        51
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Separate application cost from physical link effects."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 53,
+      "part": 7,
+      "partTitle": "Follow a message across a network",
+      "title": "Measure a round trip",
+      "objective": "Distinguish RTT and one-way latency.",
+      "route": "#/chapter/53",
+      "prerequisites": [
+        52
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Distinguish RTT and one-way latency."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 54,
+      "part": 7,
+      "partTitle": "Follow a message across a network",
+      "title": "Fill the link",
+      "objective": "Compare payload, transmitted bytes and CPU.",
+      "route": "#/chapter/54",
+      "prerequisites": [
+        53
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Compare payload, transmitted bytes and CPU."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 55,
+      "part": 7,
+      "partTitle": "Follow a message across a network",
+      "title": "Observe TCP progress",
+      "objective": "Interpret retransmissions, RTT and congestion window.",
+      "route": "#/chapter/55",
+      "prerequisites": [
+        54
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Interpret retransmissions, RTT and congestion window."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 56,
+      "part": 7,
+      "partTitle": "Follow a message across a network",
+      "title": "Slow the receiver",
+      "objective": "Follow backpressure to producers.",
+      "route": "#/chapter/56",
+      "prerequisites": [
+        55
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Follow backpressure to producers."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 57,
+      "part": 7,
+      "partTitle": "Follow a message across a network",
+      "title": "Change message size",
+      "objective": "Measure packet rate, batching wait and interrupts.",
+      "route": "#/chapter/57",
+      "prerequisites": [
+        56
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Measure packet rate, batching wait and interrupts."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 58,
+      "part": 7,
+      "partTitle": "Follow a message across a network",
+      "title": "Scale connections",
+      "objective": "Distinguish setup, backlog and steady state.",
+      "route": "#/chapter/58",
+      "prerequisites": [
+        57
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Distinguish setup, backlog and steady state."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 59,
+      "part": 8,
+      "partTitle": "Choose an observation tool",
+      "title": "Survey the host",
+      "objective": "Use vmstat, pidstat, sar and iostat to select a test.",
+      "route": "#/chapter/59",
+      "prerequisites": [
+        58
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Use vmstat, pidstat, sar and iostat to select a test."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 60,
+      "part": 8,
+      "partTitle": "Choose an observation tool",
+      "title": "Count or sample",
+      "objective": "Compare totals, uncertainty and multiplexing.",
+      "route": "#/chapter/60",
+      "prerequisites": [
+        59
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Compare totals, uncertainty and multiplexing."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 61,
+      "part": 8,
+      "partTitle": "Choose an observation tool",
+      "title": "Read a flame graph",
+      "objective": "Identify expensive call paths and interpret width.",
+      "route": "#/chapter/61",
+      "prerequisites": [
+        60
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Identify expensive call paths and interpret width."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 62,
+      "part": 8,
+      "partTitle": "Choose an observation tool",
+      "title": "Build an event timeline",
+      "objective": "Use ftrace to reconstruct a scheduler wait.",
+      "route": "#/chapter/62",
+      "prerequisites": [
+        61
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Use ftrace to reconstruct a scheduler wait."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 63,
+      "part": 8,
+      "partTitle": "Choose an observation tool",
+      "title": "Choose a probe",
+      "objective": "Compare tracepoint and dynamic probe.",
+      "route": "#/chapter/63",
+      "prerequisites": [
+        62
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Compare tracepoint and dynamic probe."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 64,
+      "part": 8,
+      "partTitle": "Choose an observation tool",
+      "title": "Aggregate in the kernel",
+      "objective": "Build a bounded bpftrace histogram and validate its denominator.",
+      "route": "#/chapter/64",
+      "prerequisites": [
+        63
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Build a bounded bpftrace histogram and validate its denominator."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 65,
+      "part": 8,
+      "partTitle": "Choose an observation tool",
+      "title": "Measure the observer",
+      "objective": "Vary scope and report overhead and drops.",
+      "route": "#/chapter/65",
+      "prerequisites": [
+        64
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Vary scope and report overhead and drops."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 66,
+      "part": 9,
+      "partTitle": "Improve a running application",
+      "title": "Describe the workload",
+      "objective": "Specify mix, arrivals, distribution and success.",
+      "route": "#/chapter/66",
+      "prerequisites": [
+        65
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Specify mix, arrivals, distribution and success."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 67,
+      "part": 9,
+      "partTitle": "Improve a running application",
+      "title": "Reduce copying",
+      "objective": "Count bytes moved per successful record.",
+      "route": "#/chapter/67",
+      "prerequisites": [
+        66
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Count bytes moved per successful record."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 68,
+      "part": 9,
+      "partTitle": "Improve a running application",
+      "title": "Change allocation strategy",
+      "objective": "Compare churn, retained memory and latency.",
+      "route": "#/chapter/68",
+      "prerequisites": [
+        67
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Compare churn, retained memory and latency."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 69,
+      "part": 9,
+      "partTitle": "Improve a running application",
+      "title": "Choose a batch size",
+      "objective": "Quantify throughput and first-item wait.",
+      "route": "#/chapter/69",
+      "prerequisites": [
+        68
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Quantify throughput and first-item wait."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 70,
+      "part": 9,
+      "partTitle": "Improve a running application",
+      "title": "Cache a derived result",
+      "objective": "Include invalidation, hit rate and memory cost.",
+      "route": "#/chapter/70",
+      "prerequisites": [
+        69
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Include invalidation, hit rate and memory cost."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 71,
+      "part": 9,
+      "partTitle": "Improve a running application",
+      "title": "Size a worker pool",
+      "objective": "Locate throughput plateau and queue growth.",
+      "route": "#/chapter/71",
+      "prerequisites": [
+        70
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Locate throughput plateau and queue growth."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 72,
+      "part": 9,
+      "partTitle": "Improve a running application",
+      "title": "Investigate tail latency",
+      "objective": "Partition slow requests by wait reason.",
+      "route": "#/chapter/72",
+      "prerequisites": [
+        71
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Partition slow requests by wait reason."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 73,
+      "part": 9,
+      "partTitle": "Improve a running application",
+      "title": "Validate the fix",
+      "objective": "Use held-out inputs and locate the new bottleneck.",
+      "route": "#/chapter/73",
+      "prerequisites": [
+        72
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Use held-out inputs and locate the new bottleneck."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 74,
+      "part": 10,
+      "partTitle": "Operate under resource limits",
+      "title": "Interpret container metrics",
+      "objective": "Reconcile process, cgroup and host views.",
+      "route": "#/chapter/74",
+      "prerequisites": [
+        73
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Reconcile process, cgroup and host views."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 75,
+      "part": 10,
+      "partTitle": "Operate under resource limits",
+      "title": "Apply a CPU quota",
+      "objective": "Distinguish throttling and runnable delay.",
+      "route": "#/chapter/75",
+      "prerequisites": [
+        74
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Distinguish throttling and runnable delay."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 76,
+      "part": 10,
+      "partTitle": "Operate under resource limits",
+      "title": "Set a memory budget",
+      "objective": "Relate pressure and bounded workload latency.",
+      "route": "#/chapter/76",
+      "prerequisites": [
+        75
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Relate pressure and bounded workload latency."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 77,
+      "part": 10,
+      "partTitle": "Operate under resource limits",
+      "title": "Introduce competition",
+      "objective": "Vary one competing resource at a time.",
+      "route": "#/chapter/77",
+      "prerequisites": [
+        76
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Vary one competing resource at a time."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 78,
+      "part": 10,
+      "partTitle": "Operate under resource limits",
+      "title": "Compare guest and host",
+      "objective": "Identify exposed VM scheduling delays.",
+      "route": "#/chapter/78",
+      "prerequisites": [
+        77
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Identify exposed VM scheduling delays."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 79,
+      "part": 10,
+      "partTitle": "Operate under resource limits",
+      "title": "Plan capacity",
+      "objective": "Find highest load meeting the service target.",
+      "route": "#/chapter/79",
+      "prerequisites": [
+        78
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Find highest load meeting the service target."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 80,
+      "part": 10,
+      "partTitle": "Operate under resource limits",
+      "title": "Price useful work",
+      "objective": "Compare cost per successful request at matched quality.",
+      "route": "#/chapter/80",
+      "prerequisites": [
+        79
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Compare cost per successful request at matched quality."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 81,
+      "part": 10,
+      "partTitle": "Operate under resource limits",
+      "title": "Test a scaling decision",
+      "objective": "Compare workers and second instance at equal offered load.",
+      "route": "#/chapter/81",
+      "prerequisites": [
+        80
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Compare workers and second instance at equal offered load."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 82,
+      "part": 10,
+      "partTitle": "Operate under resource limits",
+      "title": "Budget headroom",
+      "objective": "Replay burst and reduced-capacity interval.",
+      "route": "#/chapter/82",
+      "prerequisites": [
+        81
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Replay burst and reduced-capacity interval."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 83,
+      "part": 11,
+      "partTitle": "Investigate unfamiliar failures",
+      "title": "A faster loop, an unchanged service",
+      "objective": "Test whether the improved loop lies on the critical path.",
+      "route": "#/chapter/83",
+      "prerequisites": [
+        82
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Test whether the improved loop lies on the critical path."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 84,
+      "part": 11,
+      "partTitle": "Investigate unfamiliar failures",
+      "title": "A growing memory footprint",
+      "objective": "Distinguish live data, allocator retention and file cache.",
+      "route": "#/chapter/84",
+      "prerequisites": [
+        83
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Distinguish live data, allocator retention and file cache."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 85,
+      "part": 11,
+      "partTitle": "Investigate unfamiliar failures",
+      "title": "A stalled multicore worker",
+      "objective": "Discriminate scheduling, locks and false sharing.",
+      "route": "#/chapter/85",
+      "prerequisites": [
+        84
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Discriminate scheduling, locks and false sharing."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 86,
+      "part": 11,
+      "partTitle": "Investigate unfamiliar failures",
+      "title": "A logger that pauses",
+      "objective": "Separate durability, writeback and saturation.",
+      "route": "#/chapter/86",
+      "prerequisites": [
+        85
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Separate durability, writeback and saturation."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 87,
+      "part": 11,
+      "partTitle": "Investigate unfamiliar failures",
+      "title": "A slow network client",
+      "objective": "Find the first growing queue.",
+      "route": "#/chapter/87",
+      "prerequisites": [
+        86
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Find the first growing queue."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 88,
+      "part": 11,
+      "partTitle": "Investigate unfamiliar failures",
+      "title": "A PostgreSQL regression",
+      "objective": "Reconcile query plan, CPU, memory and I/O.",
+      "route": "#/chapter/88",
+      "prerequisites": [
+        87
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Reconcile query plan, CPU, memory and I/O."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 89,
+      "part": 11,
+      "partTitle": "Investigate unfamiliar failures",
+      "title": "A bursty telemetry pipeline",
+      "objective": "Compare buffering, batching and admission control.",
+      "route": "#/chapter/89",
+      "prerequisites": [
+        88
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Compare buffering, batching and admission control."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    },
+    {
+      "id": 90,
+      "part": 11,
+      "partTitle": "Investigate unfamiliar failures",
+      "title": "Capstone incident",
+      "objective": "Diagnose a hidden change, test explanations and defend a fix.",
+      "route": "#/chapter/90",
+      "prerequisites": [
+        89
+      ],
+      "status": "planned",
+      "editableInputs": [],
+      "evidenceTypes": [],
+      "supportedTargets": [],
+      "acceptanceChecks": [
+        "Diagnose a hidden change, test explanations and defend a fix."
+      ],
+      "verification": {
+        "browser": "planned",
+        "capture": "pending",
+        "nativeRunner": "planned",
+        "physicalPi5": "untested",
+        "pico2": "untested",
+        "milkVDuo": "untested"
+      }
+    }
+  ]
+}
