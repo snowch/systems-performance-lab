@@ -3,6 +3,7 @@ import { timeline } from "./queue.mjs";
 import { validateCapture, decompose } from "./capture.mjs";
 import { loadState, saveState, resetState } from "./state.mjs";
 import { lesson1 } from "./lesson1.mjs";
+import { modelPage, bindModelPage } from "./model-page.mjs";
 const main = document.querySelector("#main");
 document.querySelector(".skip").addEventListener("click", (event) => {
   event.preventDefault();
@@ -39,8 +40,8 @@ function home() {
   const resume = released.find((c) => c.id === state.last) || released[0];
   return `<section class="hero"><div class="hero-copy"><h1>Find where the time goes.</h1><p class="hero-lead">Learn to follow a request through a Linux system, distinguish competing explanations, change one thing and defend your conclusion with evidence.</p><h2>Before you start</h2><p>Know basic C and shell commands. No systems performance experience or dedicated hardware is required. Follow the first investigation in your browser, then examine real native measurements.</p><div class="actions hero-actions"><a class="button" href="${resume.route}">${state.visited || done || state.service !== "2" ? "Resume lesson" : "Start Chapter 1"} →</a><a href="#/start">Start here guide</a></div></div>
   <figure class="hero-visual"><div class="hero-diagram"><div class="eyebrow">Your first investigation · logical model</div><h2>Same worker. Growing wait.</h2><div class="hero-mechanism" aria-hidden="true"><div class="hero-arrivals"><span>R1</span><span>R2</span><span>R3</span><small>Arrivals</small></div><span class="hero-arrow">→</span><div class="hero-queue"><span>R2</span><span>R3</span><small>FIFO queue</small></div><span class="hero-arrow">→</span><div class="hero-worker"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="6" y="6" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M10 1v5m8-5v5m-8 16v5m8-5v5M1 10h5m-5 8h5m16-8h5m-5 8h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><small>Worker</small></div></div><div class="hero-chart" aria-hidden="true"><div class="mini"><label>R1</label><div class="hero-track"><span style="left:0;width:33.333%"></span></div></div><div class="mini"><label>R2</label><div class="hero-track"><span class="wait" style="left:16.667%;width:16.667%"></span><span style="left:33.333%;width:33.333%"></span></div></div><div class="mini"><label>R3</label><div class="hero-track"><span class="wait" style="left:33.333%;width:33.333%"></span><span style="left:66.667%;width:33.333%"></span></div></div><div class="hero-axis"><span>0</span><span>2</span><span>4</span><span>6 ms</span></div></div><div class="legend"><span><i class="wait"></i> Waiting</span><span><i class="service"></i> With worker</span></div></div><figcaption>Three records, one FIFO worker. Their model waits are 0, 1 and 2 logical ms. Each receives 2 ms of service.</figcaption></figure></section>
-  <p class="course-progress">${total} investigations · ${released.length} released · ${done} marked complete in this browser. <a href="#/status">Verification matrix</a></p>
-  <a class="contents-row" href="#/contents"><span><strong>Course contents</strong><span class="contents-count">${total} investigations · ${total - released.length} planned</span></span><span class="contents-link">View contents →</span></a>
+  <p class="course-progress">${total} investigations · ${released.length} browser lessons released · ${done} marked complete in this browser. <a href="#/status">Verification matrix</a></p>
+  <a class="contents-row" href="#/contents"><span><strong>Course contents</strong><span class="contents-count">${total} investigations · ${released.length} browser lessons</span></span><span class="contents-link">View contents →</span></a>
   <section class="section"><h2>Three ways to investigate</h2><div class="grid"><div class="card"><span class="badge model">Browser experiment</span><h3>Run a model</h3><p>Change a parameter, step events, and compare logical results. Not a physical performance measurement.</p></div><div class="card"><span class="badge native">Browser capture analysis</span><h3>Inspect real evidence</h3><p>Read recorded native samples and reproduction metadata, even without hardware.</p></div><div class="card"><span class="badge native">Measure locally</span><h3>Run your own experiment</h3><p>Download the matching workload and import a validated capture. No upload required.</p></div></div></section>
   <section class="section prose"><h2>Reference hardware</h2><p>Raspberry Pi 5 is the reference target; verification is pending. The first capture is from an x86-64 Linux host. Linux PCs are supported by capability; Milk-V Duo and Pico 2 are untested. <a href="#/status">View capability matrix.</a></p><h2>Build your foundation</h2><p>For C and shell refreshers, comparison design or operating system mechanisms, visit <a href="https://snowch.github.io/c-foundry/">C Foundry</a>, <a href="https://snowch.github.io/benchmarking-lab/chapters/start-here.html">Benchmarking Lab</a>, and <a href="https://snowch.github.io/xv6-lab/">xv6 Lab</a> for mechanism detail. For thread APIs, see <a href="https://snowch.github.io/c-linux-systems-lab/#threads">Coordinate a producer and a consumer</a> in C Linux Systems Lab.</p><p>Edits and progress stay in your browser. <a href="#/start">Follow the short start route.</a></p></section>`;
 }
@@ -79,7 +80,7 @@ function contents() {
   const released = manifest.chapters.filter(
     (c) => c.status === "released",
   ).length;
-  let html = `<div class="eyebrow">Course roadmap · Manifest v${manifest.schemaVersion}</div><h1>Course contents</h1><p>${released} released of ${manifest.chapters.length} investigations. Planned chapters describe intended evidence questions, not completed lessons. <a href="#/status">Technical status matrix</a>.</p><div class="actions"><a class="button" href="#/start">Start here →</a><a class="button secondary" href="#/chapter/1">Resume first investigation</a></div>`;
+  let html = `<div class="eyebrow">Course roadmap · Manifest v${manifest.schemaVersion}</div><h1>Course contents</h1><p>${released} released of ${manifest.chapters.length} investigations. Every released chapter has a working hardware-free investigation; native evidence and mechanism-specific verification are tracked separately. <a href="#/status">Technical status matrix</a>.</p><div class="actions"><a class="button" href="#/start">Start here →</a><a class="button secondary" href="#/chapter/${state.last}">Resume investigation</a></div>`;
   for (const part of new Set(manifest.chapters.map((c) => c.part))) {
     const cs = manifest.chapters.filter((c) => c.part === part);
     html += `<section class="section card"><div class="section-heading"><h2>Part ${part} — ${esc(cs[0].partTitle)}</h2><span class="badge">${cs.filter((c) => c.status === "released").length}/${cs.length} released</span></div><ol class="chapter-list">${cs.map((c) => `<li><strong>${c.id}</strong><div><a href="${c.route}"><strong>${esc(c.title)}</strong></a><p>${esc(c.objective)}</p></div><span class="badge ${c.status}">${c.status === "released" && state.completed.includes(c.id) ? "Complete" : c.status === "released" ? "Released" : "Planned"}</span></li>`).join("")}</ol></section>`;
@@ -87,8 +88,8 @@ function contents() {
   return html;
 }
 function status() {
-  return `<div class="eyebrow">Evidence and implementation</div><h1>Verification matrix</h1><section class="panel"><h2>Target capabilities</h2><p>Functional browser verification does not establish physical performance.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Target capability matrix"><table><thead><tr><th>Target</th><th>Chapter 1</th><th>Timing evidence</th></tr></thead><tbody><tr><td>Browser (WASM)</td><td>Implemented</td><td>Logical ms only</td></tr><tr><td>x86-64 Linux host</td><td>Runner executed</td><td>Archived native capture</td></tr><tr><td>Raspberry Pi 5</td><td>Untested</td><td>Pending</td></tr><tr><td>Milk-V Duo 256M</td><td>Untested; probe capabilities</td><td>Pending</td></tr><tr><td>Pico 2</td><td>Optional firmware path not implemented</td><td>Pending</td></tr></tbody></table></div></section>
-  <section class="panel section"><h2>All chapters</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Chapter status matrix"><table><thead><tr><th>Chapter</th><th>Browser</th><th>Capture</th><th>Native runner</th><th>Physical Pi 5</th></tr></thead><tbody>${manifest.chapters.map((c) => `<tr><td><a href="${c.route}">${c.id}. ${esc(c.title)}</a></td><td>${esc(c.verification.browser)}</td><td>${esc(c.verification.capture)}</td><td>${esc(c.verification.nativeRunner)}</td><td>${esc(c.verification.physicalPi5)}</td></tr>`).join("")}</tbody></table></div></section>`;
+  return `<div class="eyebrow">Evidence and implementation</div><h1>Verification matrix</h1><section class="panel"><h2>Target capabilities</h2><p>Functional browser verification does not establish physical performance.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Target capability matrix"><table><thead><tr><th>Target</th><th>Capability / implementation</th><th>Timing evidence</th></tr></thead><tbody><tr><td>Browser (WASM + models)</td><td>90 hardware-free lessons</td><td>Logical model units only</td></tr><tr><td>x86-64 Linux host</td><td>Owned native probes executed</td><td>Archived Linux captures; scope per lesson</td></tr><tr><td>Raspberry Pi 5</td><td>Untested</td><td>Pending</td></tr><tr><td>Milk-V Duo 256M</td><td>Untested; probe capabilities</td><td>Pending</td></tr><tr><td>Pico 2</td><td>Optional firmware source supplied; untested</td><td><a href="workload/pico2/README.md">Pending — firmware guide</a></td></tr></tbody></table></div></section>
+  <section class="panel section"><h2>All chapters</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Chapter status matrix"><table><thead><tr><th>Chapter</th><th>Browser</th><th>Capture</th><th>Native runner</th><th>Physical Pi 5</th><th>Milk-V Duo</th><th>Pico 2</th></tr></thead><tbody>${manifest.chapters.map((c) => `<tr><td><a href="${c.route}">${c.id}. ${esc(c.title)}</a></td><td>${esc(c.verification.browser)}</td><td>${esc(c.verification.capture)}</td><td>${esc(c.verification.nativeRunner)}</td><td>${esc(c.verification.physicalPi5)}</td><td>${esc(c.verification.milkVDuo)}</td><td>${esc(c.verification.pico2)}</td></tr>`).join("")}</tbody></table></div></section>`;
 }
 function planned(c) {
   return `<div class="eyebrow">Part ${c.part} · Chapter ${c.id}</div><h1>${esc(c.title)}</h1><p><span class="badge planned">Planned — not released</span></p><section class="panel"><h2>Evidence question</h2><p>${esc(c.objective)}</p><p>This entry is part of the course roadmap. Browser investigation, assessment and native verification are pending. It is not counted as complete.</p><a class="button" href="#/contents">← Back to contents</a></section>`;
@@ -541,7 +542,12 @@ function bindLesson() {
   if (nativePassed)
     $("native-feedback").textContent = "Previously passed for this repetition.";
   $("reset-lesson").onclick = () => {
-    state = resetState();
+    const otherProgress = {
+      lessons: state.lessons,
+      completed: state.completed.filter((id) => id !== 1),
+    };
+    state = { ...resetState(), ...otherProgress };
+    persist();
     cleanup();
     cleanup = () => {};
     activeRoute = "";
@@ -577,6 +583,15 @@ function route() {
         '<p class="breadcrumb"><a href="#/contents">Course contents</a><span aria-hidden="true"> / </span><a href="#/contents">Part 1 — Follow one request</a><span aria-hidden="true"> / </span> Trace a request</p>' +
         lesson1;
       bindLesson();
+    } else if (c.status === "released") {
+      state.last = c.id;
+      state.visited = true;
+      persist();
+      main.innerHTML = modelPage(c);
+      cleanup = bindModelPage(c, state, persist, () => {
+        activeRoute = "";
+        route();
+      });
     } else main.innerHTML = planned(c);
   } else main.innerHTML = home();
   document.title =

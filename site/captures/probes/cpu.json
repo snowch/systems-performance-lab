@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "format": "native-probe-v1",
+  "kind": "archived-native",
+  "run_id": "2fd1af41-f862-4890-a481-cb9907740577",
+  "workload": "telemetry-native-probes-v1",
+  "probe": "cpu",
+  "source_revision": "sha256:72ee8e06b6d0641de6da2fa2690f473f30c687d1cd062fa27b2a5efbef4d1e0e",
+  "collector_revision": "sha256:09fcc0f5673d73e915a2b1c71bb3e0ea150488af1a2d49119896e6f829d84f79",
+  "support_revision": "sha256:64e1f8894dd3b855facfc1aeae83a8b6caa55482be8fbdc09632f448c90faebf",
+  "collected_at_utc": "2026-12-03T22:19:47.910731+00:00",
+  "input": {
+    "value": 64,
+    "unit": "records"
+  },
+  "seed": null,
+  "target": {
+    "board": "Unspecified Linux host",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "architecture": "x86_64",
+    "os": "Linux",
+    "kernel": "6.18.64",
+    "logical_cpus": 5
+  },
+  "compiler": {
+    "version": "cc (Debian 14.2.0-19) 14.2.0",
+    "flags": [
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pthread",
+      "-g",
+      "-fno-inline"
+    ]
+  },
+  "clock": {
+    "name": "CLOCK_MONOTONIC",
+    "resolution_ns": 1,
+    "min_observed_step_ns": 60,
+    "origin": "each observation is a duration or relative timestamp; CPU clock and counter units named separately"
+  },
+  "command": "python3 native_probes.py --probe cpu --input 64 --repetitions 5 --output probe.json --cc cc",
+  "tools": {
+    "python": "3.12.14",
+    "perf": null,
+    "objdump": "GNU objdump (GNU Binutils for Debian) 2.44",
+    "vmstat": "vmstat from procps-ng 4.0.4",
+    "pidstat": null,
+    "sar": null,
+    "iostat": null
+  },
+  "events": [
+    {
+      "name": "cycles",
+      "status": "unavailable",
+      "value": null,
+      "unit": "events"
+    },
+    {
+      "name": "instructions",
+      "status": "unavailable",
+      "value": null,
+      "unit": "events"
+    }
+  ],
+  "observations": {
+    "objdump_cpu_probe": {
+      "status": "available",
+      "text": "\nnative_probes:     file format elf64-x86-64\n\n\nDisassembly of section .init:\n\nDisassembly of section .plt:\n\nDisassembly of section .plt.got:\n\nDisassembly of section .text:\n\n0000000000001750 <cpu_probe>:\n    1750:\t41 57                \tpush   %r15\n    1752:\t41 56                \tpush   %r14\n    1754:\t41 55                \tpush   %r13\n    1756:\t41 54                \tpush   %r12\n    1758:\t55                   \tpush   %rbp\n    1759:\t53                   \tpush   %rbx\n    175a:\t89 fb                \tmov    %edi,%ebx\n    175c:\t48 89 df             \tmov    %rbx,%rdi\n    175f:\t49 89 dc             \tmov    %rbx,%r12\n    1762:\t48 c1 e7 0e          \tshl    $0xe,%rdi\n    1766:\t49 c1 e4 0c          \tshl    $0xc,%r12\n    176a:\t48 83 ec 48          \tsub    $0x48,%rsp\n    176e:\te8 6d f9 ff ff       \tcall   10e0 <malloc@plt>\n    1773:\t48 85 c0             \ttest   %rax,%rax\n    1776:\t0f 84 92 01 00 00    \tje     190e <cpu_probe+0x1be>\n    177c:\t48 89 dd             \tmov    %rbx,%rbp\n    177f:\t49 89 c7             \tmov    %rax,%r15\n    1782:\tb9 17 00 00 00       \tmov    $0x17,%ecx\n    1787:\t45 31 c0             \txor    %r8d,%r8d\n    178a:\t49 b9 29 08 68 ae ef \tmovabs $0x20a32fefae680829,%r9\n    1791:\t2f a3 20 \n    1794:\t66 66 2e 0f 1f 84 00 \tdata16 cs nopw 0x0(%rax,%rax,1)\n    179b:\t00 00 00 00 \n    179f:\t66 66 2e 0f 1f 84 00 \tdata16 cs nopw 0x0(%rax,%rax,1)\n    17a6:\t00 00 00 00 \n    17aa:\t66 66 2e 0f 1f 84 00 \tdata16 cs nopw 0x0(%rax,%rax,1)\n    17b1:\t00 00 00 00 \n    17b5:\t66 66 2e 0f 1f 84 00 \tdata16 cs nopw 0x0(%rax,%rax,1)\n    17bc:\t00 00 00 00 \n    17c0:\t48 89 c8             \tmov    %rcx,%rax\n    17c3:\t49 f7 e9             \timul   %r9\n    17c6:\t48 89 c8             \tmov    %rcx,%rax\n    17c9:\t48 c1 f8 3f          \tsar    $0x3f,%rax\n    17cd:\t48 c1 fa 05          \tsar    $0x5,%rdx\n    17d1:\t48 29 c2             \tsub    %rax,%rdx\n    17d4:\t48 89 c8             \tmov    %rcx,%rax\n    17d7:\t48 83 c1 11          \tadd    $0x11,%rcx\n    17db:\t48 69 d2 fb 00 00 00 \timul   $0xfb,%rdx,%rdx\n    17e2:\t48 29 d0             \tsub    %rdx,%rax\n    17e5:\t43 89 04 87          \tmov    %eax,(%r15,%r8,4)\n    17e9:\t49 83 c0 01          \tadd    $0x1,%r8\n    17ed:\t4d 39 e0             \tcmp    %r12,%r8\n    17f0:\t72 ce                \tjb     17c0 <cpu_probe+0x70>\n    17f2:\te8 69 fd ff ff       \tcall   1560 <now>\n    17f7:\t48 89 44 24 20       \tmov    %rax,0x20(%rsp)\n    17fc:\te8 bf fe ff ff       \tcall   16c0 <cpu>\n    1801:\t31 d2                \txor    %edx,%edx\n    1803:\t48 89 44 24 28       \tmov    %rax,0x28(%rsp)\n    1808:\t31 c0                \txor    %eax,%eax\n    180a:\t66 0f 1f 44 00 00    \tnopw   0x0(%rax,%rax,1)\n    1810:\t41 03 14 87          \tadd    (%r15,%rax,4),%edx\n    1814:\t48 83 c0 01          \tadd    $0x1,%rax\n    1818:\t41 89 d5             \tmov    %edx,%r13d\n    181b:\t4c 39 e0             \tcmp    %r12,%rax\n    181e:\t72 f0                \tjb     1810 <cpu_probe+0xc0>\n    1820:\te8 9b fe ff ff       \tcall   16c0 <cpu>\n    1825:\t48 c1 e3 0e          \tshl    $0xe,%rbx\n    1829:\t48 89 44 24 08       \tmov    %rax,0x8(%rsp)\n    182e:\t4c 01 fb             \tadd    %r15,%rbx\n    1831:\te8 2a fd ff ff       \tcall   1560 <now>\n    1836:\t48 89 44 24 10       \tmov    %rax,0x10(%rsp)\n    183b:\te8 20 fd ff ff       \tcall   1560 <now>\n    1840:\t48 89 44 24 30       \tmov    %rax,0x30(%rsp)\n    1845:\te8 76 fe ff ff       \tcall   16c0 <cpu>\n    184a:\t66 0f ef c0          \tpxor   %xmm0,%xmm0\n    184e:\t48 89 44 24 38       \tmov    %rax,0x38(%rsp)\n    1853:\t4c 89 f8             \tmov    %r15,%rax\n    1856:\t66 2e 0f 1f 84 00 00 \tcs nopw 0x0(%rax,%rax,1)\n    185d:\t00 00 00 \n    1860:\tf3 0f 6f 10          \tmovdqu (%rax),%xmm2\n    1864:\t48 83 c0 10          \tadd    $0x10,%rax\n    1868:\t66 0f fe c2          \tpaddd  %xmm2,%xmm0\n    186c:\t48 39 d8             \tcmp    %rbx,%rax\n    186f:\t75 ef                \tjne    1860 <cpu_probe+0x110>\n    1871:\t66 0f 6f c8          \tmovdqa %xmm0,%xmm1\n    1875:\t66 0f 73 d9 08       \tpsrldq $0x8,%xmm1\n    187a:\t66 0f fe c1          \tpaddd  %xmm1,%xmm0\n    187e:\t66 0f 6f c8          \tmovdqa %xmm0,%xmm1\n    1882:\t66 0f 73 d9 04       \tpsrldq $0x4,%xmm1\n    1887:\t66 0f fe c1          \tpaddd  %xmm1,%xmm0\n    188b:\t66 41 0f 7e c6       \tmovd   %xmm0,%r14d\n    1890:\te8 2b fe ff ff       \tcall   16c0 <cpu>\n    1895:\t48 89 c3             \tmov    %rax,%rbx\n    1898:\te8 c3 fc ff ff       \tcall   1560 <now>\n    189d:\t4c 89 ff             \tmov    %r15,%rdi\n    18a0:\t48 89 44 24 18       \tmov    %rax,0x18(%rsp)\n    18a5:\te8 86 f7 ff ff       \tcall   1030 <free@plt>\n    18aa:\tb8 03 00 00 00       \tmov    $0x3,%eax\n    18af:\t45 39 f5             \tcmp    %r14d,%r13d\n    18b2:\t75 4b                \tjne    18ff <cpu_probe+0x1af>\n    18b4:\t48 8b 74 24 38       \tmov    0x38(%rsp),%rsi\n    18b9:\t4c 89 e2             \tmov    %r12,%rdx\n    18bc:\t44 89 e9             \tmov    %r13d,%ecx\n    18bf:\t48 29 f3             \tsub    %rsi,%rbx\n    18c2:\t53                   \tpush   %rbx\n    18c3:\t48 8b 7c 24 30       \tmov    0x30(%rsp),%rdi\n    18c8:\t48 8b 74 24 10       \tmov    0x10(%rsp),%rsi\n    18cd:\t48 29 fe             \tsub    %rdi,%rsi\n    18d0:\t48 8d 3d 41 18 00 00 \tlea    0x1841(%rip),%rdi        # 3118 <_IO_stdin_used+0x118>\n    18d7:\t56                   \tpush   %rsi\n    18d8:\t48 8b 44 24 40       \tmov    0x40(%rsp),%rax\n    18dd:\t89 ee                \tmov    %ebp,%esi\n    18df:\t4c 8b 4c 24 28       \tmov    0x28(%rsp),%r9\n    18e4:\t4c 8b 44 24 20       \tmov    0x20(%rsp),%r8\n    18e9:\t49 29 c1             \tsub    %rax,%r9\n    18ec:\t48 8b 44 24 30       \tmov    0x30(%rsp),%rax\n    18f1:\t49 29 c0             \tsub    %rax,%r8\n    18f4:\t31 c0                \txor    %eax,%eax\n    18f6:\te8 75 f7 ff ff       \tcall   1070 <printf@plt>\n    18fb:\t58                   \tpop    %rax\n    18fc:\t31 c0                \txor    %eax,%eax\n    18fe:\t5a                   \tpop    %rdx\n    18ff:\t48 83 c4 48          \tadd    $0x48,%rsp\n    1903:\t5b                   \tpop    %rbx\n    1904:\t5d                   \tpop    %rbp\n    1905:\t41 5c                \tpop    %r12\n    1907:\t41 5d                \tpop    %r13\n    1909:\t41 5e                \tpop    %r14\n    190b:\t41 5f                \tpop    %r15\n    190d:\tc3                   \tret\n    190e:\tb8 02 00 00 00       \tmov    $0x2,%eax\n    1913:\teb ea                \tjmp    18ff <cpu_probe+0x1af>\n\nDisassembly of section .fini:\n"
+    },
+    "perf_report": {
+      "status": "unavailable",
+      "text": ""
+    }
+  },
+  "capabilities": {
+    "event_counting": {
+      "status": "unavailable",
+      "exit_code": 127
+    },
+    "event_sampling": {
+      "status": "unavailable",
+      "exit_code": 127
+    },
+    "hardware_event_counting": {
+      "status": "unavailable",
+      "exit_code": 127
+    },
+    "hardware_event_sampling": {
+      "status": "unavailable",
+      "exit_code": 127
+    },
+    "trace_read": "unavailable",
+    "available_memory_bytes": 18112065536,
+    "disk_free_bytes": 31681175552,
+    "monotonic_timer": "available",
+    "probe_execution": "available"
+  },
+  "units": {
+    "records": "count",
+    "elements": "count",
+    "checksum": "dimensionless checksum",
+    "dependent_ns": "ns",
+    "independent_ns": "ns",
+    "dependent_cpu_ns": "ns",
+    "independent_cpu_ns": "ns",
+    "cpu0_freq_khz": "kHz",
+    "max_thermal_millic": "millidegrees C"
+  },
+  "repetitions": 5,
+  "raw_samples": [
+    {
+      "index": 1,
+      "metrics": {
+        "records": 64,
+        "elements": 262144,
+        "checksum": 32767905,
+        "dependent_ns": 303801,
+        "independent_ns": 32965,
+        "dependent_cpu_ns": 301964,
+        "independent_cpu_ns": 32615,
+        "cpu0_freq_khz": null,
+        "max_thermal_millic": null
+      }
+    },
+    {
+      "index": 2,
+      "metrics": {
+        "records": 64,
+        "elements": 262144,
+        "checksum": 32767905,
+        "dependent_ns": 102275,
+        "independent_ns": 120807,
+        "dependent_cpu_ns": 100977,
+        "independent_cpu_ns": 120108,
+        "cpu0_freq_khz": null,
+        "max_thermal_millic": null
+      }
+    },
+    {
+      "index": 3,
+      "metrics": {
+        "records": 64,
+        "elements": 262144,
+        "checksum": 32767905,
+        "dependent_ns": 95333,
+        "independent_ns": 48992,
+        "dependent_cpu_ns": 94209,
+        "independent_cpu_ns": 48616,
+        "cpu0_freq_khz": null,
+        "max_thermal_millic": null
+      }
+    },
+    {
+      "index": 4,
+      "metrics": {
+        "records": 64,
+        "elements": 262144,
+        "checksum": 32767905,
+        "dependent_ns": 99246,
+        "independent_ns": 22522,
+        "dependent_cpu_ns": 98076,
+        "independent_cpu_ns": 22224,
+        "cpu0_freq_khz": null,
+        "max_thermal_millic": null
+      }
+    },
+    {
+      "index": 5,
+      "metrics": {
+        "records": 64,
+        "elements": 262144,
+        "checksum": 32767905,
+        "dependent_ns": 94832,
+        "independent_ns": 22468,
+        "dependent_cpu_ns": 93964,
+        "independent_cpu_ns": 22166,
+        "cpu0_freq_khz": null,
+        "max_thermal_millic": null
+      }
+    }
+  ],
+  "errors": [],
+  "policy": {
+    "warmup": "One discarded invocation; output/counter identities checked before emission.",
+    "starting_state": "Fresh C process or disposable Python sample directory. Ambient host load/cache uncontrolled.",
+    "ordering": "Fixed within-run variant ordering; consecutive independent repetitions, not interleaved A/B.",
+    "normalisation": "Use successful records/bytes/calls in the raw sample; missing metrics are null."
+  },
+  "limitations": [
+    "Native observations on this target only; no reference-board inference.",
+    "Not all modeled mechanisms are instrumented by this probe. Read the lesson-specific scope.",
+    "Counter access/capability varies. Null means unavailable, not zero.",
+    "Timing comparisons are observational; verify starting state, ordering, outputs and compiler code before causal claims."
+  ],
+  "provenance": "Original bounded native run on the Linux x86-64 task host, not a Pi."
+}

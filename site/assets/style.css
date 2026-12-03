@@ -1285,3 +1285,221 @@ label[for="native-reason"] {
     transition: none !important;
   }
 }
+
+/* Shared investigation workbench: the course's own model and native evidence. */
+.model-prediction {
+  margin-top: 1rem;
+}
+#model-predict {
+  width: 10rem;
+  min-height: 44px;
+}
+.model-source {
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  max-height: 360px;
+}
+.model-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.3rem;
+  margin: 1rem 0;
+  color: var(--accent);
+}
+.model-flow > span:nth-child(odd) {
+  background: var(--soft);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.5rem;
+  text-align: center;
+  font-size: 0.76rem;
+  overflow-wrap: anywhere;
+}
+.model-bars {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.65rem 0;
+}
+.model-bar-row {
+  display: grid;
+  grid-template-columns: minmax(80px, 1.2fr) minmax(55px, 2fr) minmax(
+      44px,
+      auto
+    );
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.2rem 0.35rem;
+  font-size: 0.76rem;
+  border-radius: 4px;
+}
+.model-bar-row.active {
+  background: var(--soft);
+  box-shadow: inset 3px 0 var(--accent);
+}
+.model-bar-row > span {
+  overflow-wrap: anywhere;
+}
+.model-bar-row > strong {
+  font:
+    600 0.78rem "IBM Plex Mono",
+    monospace;
+  text-align: right;
+}
+.model-bar-track {
+  height: 17px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.model-bar-track > span {
+  display: block;
+  height: 100%;
+  background: var(--working);
+  border-radius: 2px;
+}
+#model-run-status {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin: 0.6rem 0;
+}
+#probe-raw,
+#raw-capture {
+  max-height: 420px;
+}
+#probe-view .metadata {
+  margin-top: 0.6rem;
+}
+#probe-table th:first-child {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#probe-table td:last-child {
+  font-family: inherit;
+}
+#incident-notes {
+  max-width: 78ch;
+  display: block;
+  margin: 0.5rem 0 1rem;
+}
+@media (max-width: 480px) {
+  .model-flow {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+  .model-flow > span:nth-child(4) {
+    display: none;
+  }
+  .model-flow > span:last-child {
+    grid-column: 1/-1;
+  }
+}
+.probe-event-table {
+  max-height: 420px;
+  overflow: auto;
+  margin-bottom: 1rem;
+}
+.probe-event-table thead {
+  position: sticky;
+  top: 0;
+}
+#extension-results {
+  display: grid;
+  gap: 0.7rem;
+}
+#extension-results pre,
+#extension-raw {
+  max-height: 360px;
+}
+#incident-hypotheses {
+  max-width: 78ch;
+  display: block;
+  margin: 0.5rem 0 1rem;
+}
+
+pre[tabindex]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.flame-diagram {
+  display: grid;
+  gap: 3px;
+  margin: 0.8rem 0;
+}
+.flame-level {
+  display: flex;
+  gap: 0;
+  height: 38px;
+}
+.flame-tile {
+  background: var(--model-bg);
+  border: 1px solid var(--waiting);
+  color: var(--model-ink);
+  min-width: 0;
+  overflow: hidden;
+  padding: 4px;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+.flame-tile.chosen {
+  background: var(--soft);
+  border: 2px solid var(--accent);
+  color: var(--ink);
+}
+.cache-diagram {
+  margin: 0.8rem 0;
+}
+.cache-diagram p {
+  font-size: 0.8rem;
+}
+.cache-set {
+  display: grid;
+  grid-template-columns: 3.4rem 1fr;
+  gap: 0.3rem;
+  align-items: center;
+  border: 1px solid var(--border);
+  padding: 0.25rem;
+}
+.cache-set.chosen {
+  box-shadow: inset 3px 0 var(--accent);
+  background: var(--soft);
+}
+.cache-set > strong {
+  font-size: 0.72rem;
+}
+.cache-set > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+}
+.cache-slot {
+  min-width: 2rem;
+  text-align: center;
+  border: 1px solid var(--border);
+  padding: 0.15rem;
+  background: var(--surface);
+  font:
+    600 0.75rem "IBM Plex Mono",
+    monospace;
+}
+.evidence-track {
+  height: 22px;
+}
+.double-track {
+  display: grid;
+  gap: 2px;
+}
+.double-track .model-bar-track {
+  height: 10px;
+}
+.double-track .queue-a {
+  background: var(--waiting);
+}
+.double-track .queue-b {
+  background: var(--working);
+}

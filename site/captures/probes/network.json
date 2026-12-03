@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "format": "native-probe-v1",
+  "kind": "archived-native",
+  "run_id": "0f7aab19-cba1-4e4f-85b6-0613572c1d57",
+  "workload": "telemetry-native-probes-v1",
+  "probe": "network",
+  "source_revision": "sha256:72ee8e06b6d0641de6da2fa2690f473f30c687d1cd062fa27b2a5efbef4d1e0e",
+  "collector_revision": "sha256:09fcc0f5673d73e915a2b1c71bb3e0ea150488af1a2d49119896e6f829d84f79",
+  "support_revision": "sha256:64e1f8894dd3b855facfc1aeae83a8b6caa55482be8fbdc09632f448c90faebf",
+  "collected_at_utc": "2026-12-03T22:19:51.896500+00:00",
+  "input": {
+    "value": 64,
+    "unit": "bytes per message"
+  },
+  "seed": null,
+  "target": {
+    "board": "Unspecified Linux host",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "architecture": "x86_64",
+    "os": "Linux",
+    "kernel": "6.18.64",
+    "logical_cpus": 5
+  },
+  "compiler": {
+    "version": "cc (Debian 14.2.0-19) 14.2.0",
+    "flags": [
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pthread",
+      "-g",
+      "-fno-inline"
+    ]
+  },
+  "clock": {
+    "name": "CLOCK_MONOTONIC",
+    "resolution_ns": 1,
+    "min_observed_step_ns": 60,
+    "origin": "each observation is a duration or relative timestamp; CPU clock and counter units named separately"
+  },
+  "command": "python3 native_probes.py --probe network --input 64 --repetitions 5 --output probe.json --cc cc",
+  "tools": {
+    "python": "3.12.14",
+    "perf": null,
+    "objdump": "GNU objdump (GNU Binutils for Debian) 2.44",
+    "vmstat": "vmstat from procps-ng 4.0.4",
+    "pidstat": null,
+    "sar": null,
+    "iostat": null
+  },
+  "events": [],
+  "observations": {},
+  "capabilities": {
+    "event_counting": {
+      "status": "unavailable",
+      "exit_code": 127
+    },
+    "event_sampling": {
+      "status": "unavailable",
+      "exit_code": 127
+    },
+    "hardware_event_counting": {
+      "status": "unavailable",
+      "exit_code": 127
+    },
+    "hardware_event_sampling": {
+      "status": "unavailable",
+      "exit_code": 127
+    },
+    "trace_read": "unavailable",
+    "available_memory_bytes": 18103369728,
+    "disk_free_bytes": 31681175552,
+    "monotonic_timer": "available",
+    "probe_execution": "available"
+  },
+  "units": {
+    "messages": "count",
+    "payload_bytes_each": "count",
+    "returned_bytes": "bytes",
+    "connect_ns": "ns",
+    "total_echo_ns": "ns",
+    "process_cpu_ns": "ns",
+    "rtt_01_ns": "ns",
+    "rtt_02_ns": "ns",
+    "rtt_03_ns": "ns",
+    "rtt_04_ns": "ns",
+    "rtt_05_ns": "ns",
+    "rtt_06_ns": "ns",
+    "rtt_07_ns": "ns",
+    "rtt_08_ns": "ns",
+    "rtt_09_ns": "ns",
+    "rtt_10_ns": "ns",
+    "rtt_11_ns": "ns",
+    "rtt_12_ns": "ns",
+    "rtt_13_ns": "ns",
+    "rtt_14_ns": "ns",
+    "rtt_15_ns": "ns",
+    "rtt_16_ns": "ns"
+  },
+  "repetitions": 5,
+  "raw_samples": [
+    {
+      "index": 1,
+      "metrics": {
+        "messages": 16,
+        "payload_bytes_each": 64,
+        "returned_bytes": 1024,
+        "connect_ns": 127453,
+        "total_echo_ns": 606017,
+        "process_cpu_ns": 514853,
+        "rtt_01_ns": 96638,
+        "rtt_02_ns": 38559,
+        "rtt_03_ns": 32726,
+        "rtt_04_ns": 31269,
+        "rtt_05_ns": 31565,
+        "rtt_06_ns": 31371,
+        "rtt_07_ns": 31479,
+        "rtt_08_ns": 33875,
+        "rtt_09_ns": 32140,
+        "rtt_10_ns": 31363,
+        "rtt_11_ns": 31871,
+        "rtt_12_ns": 31400,
+        "rtt_13_ns": 31717,
+        "rtt_14_ns": 31114,
+        "rtt_15_ns": 51366,
+        "rtt_16_ns": 32353
+      }
+    },
+    {
+      "index": 2,
+      "metrics": {
+        "messages": 16,
+        "payload_bytes_each": 64,
+        "returned_bytes": 1024,
+        "connect_ns": 214994,
+        "total_echo_ns": 701195,
+        "process_cpu_ns": 618346,
+        "rtt_01_ns": 144430,
+        "rtt_02_ns": 46879,
+        "rtt_03_ns": 35817,
+        "rtt_04_ns": 34209,
+        "rtt_05_ns": 34572,
+        "rtt_06_ns": 34421,
+        "rtt_07_ns": 56708,
+        "rtt_08_ns": 34554,
+        "rtt_09_ns": 34182,
+        "rtt_10_ns": 34533,
+        "rtt_11_ns": 33989,
+        "rtt_12_ns": 34333,
+        "rtt_13_ns": 34170,
+        "rtt_14_ns": 33946,
+        "rtt_15_ns": 34272,
+        "rtt_16_ns": 34164
+      }
+    },
+    {
+      "index": 3,
+      "metrics": {
+        "messages": 16,
+        "payload_bytes_each": 64,
+        "returned_bytes": 1024,
+        "connect_ns": 181369,
+        "total_echo_ns": 668903,
+        "process_cpu_ns": 728259,
+        "rtt_01_ns": 74521,
+        "rtt_02_ns": 35757,
+        "rtt_03_ns": 33299,
+        "rtt_04_ns": 33103,
+        "rtt_05_ns": 35511,
+        "rtt_06_ns": 121516,
+        "rtt_07_ns": 34141,
+        "rtt_08_ns": 41677,
+        "rtt_09_ns": 32916,
+        "rtt_10_ns": 33377,
+        "rtt_11_ns": 30926,
+        "rtt_12_ns": 31637,
+        "rtt_13_ns": 31526,
+        "rtt_14_ns": 31636,
+        "rtt_15_ns": 31226,
+        "rtt_16_ns": 31224
+      }
+    },
+    {
+      "index": 4,
+      "metrics": {
+        "messages": 16,
+        "payload_bytes_each": 64,
+        "returned_bytes": 1024,
+        "connect_ns": 118161,
+        "total_echo_ns": 610389,
+        "process_cpu_ns": 508940,
+        "rtt_01_ns": 99762,
+        "rtt_02_ns": 63562,
+        "rtt_03_ns": 32830,
+        "rtt_04_ns": 31277,
+        "rtt_05_ns": 31667,
+        "rtt_06_ns": 31723,
+        "rtt_07_ns": 31782,
+        "rtt_08_ns": 31292,
+        "rtt_09_ns": 31677,
+        "rtt_10_ns": 32222,
+        "rtt_11_ns": 31590,
+        "rtt_12_ns": 31851,
+        "rtt_13_ns": 30763,
+        "rtt_14_ns": 30653,
+        "rtt_15_ns": 30967,
+        "rtt_16_ns": 31653
+      }
+    },
+    {
+      "index": 5,
+      "metrics": {
+        "messages": 16,
+        "payload_bytes_each": 64,
+        "returned_bytes": 1024,
+        "connect_ns": 180808,
+        "total_echo_ns": 649845,
+        "process_cpu_ns": 563551,
+        "rtt_01_ns": 68860,
+        "rtt_02_ns": 38545,
+        "rtt_03_ns": 35676,
+        "rtt_04_ns": 35228,
+        "rtt_05_ns": 35004,
+        "rtt_06_ns": 72377,
+        "rtt_07_ns": 35428,
+        "rtt_08_ns": 34715,
+        "rtt_09_ns": 35081,
+        "rtt_10_ns": 35106,
+        "rtt_11_ns": 34844,
+        "rtt_12_ns": 34633,
+        "rtt_13_ns": 34681,
+        "rtt_14_ns": 36946,
+        "rtt_15_ns": 38233,
+        "rtt_16_ns": 38110
+      }
+    }
+  ],
+  "errors": [],
+  "policy": {
+    "warmup": "One discarded invocation; output/counter identities checked before emission.",
+    "starting_state": "Fresh C process or disposable Python sample directory. Ambient host load/cache uncontrolled.",
+    "ordering": "Fixed within-run variant ordering; consecutive independent repetitions, not interleaved A/B.",
+    "normalisation": "Use successful records/bytes/calls in the raw sample; missing metrics are null."
+  },
+  "limitations": [
+    "Native observations on this target only; no reference-board inference.",
+    "Not all modeled mechanisms are instrumented by this probe. Read the lesson-specific scope.",
+    "Counter access/capability varies. Null means unavailable, not zero.",
+    "Timing comparisons are observational; verify starting state, ordering, outputs and compiler code before causal claims."
+  ],
+  "provenance": "Original bounded native run on the Linux x86-64 task host, not a Pi."
+}

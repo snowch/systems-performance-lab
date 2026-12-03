@@ -140,7 +140,7 @@ python3 capture.py --service-ms 1 --repetitions 5 --output queue-1ms.json</pre>
   <div class="actions"><button id="mark-complete">Mark lesson complete</button><button id="reset-lesson" class="secondary">Reset lesson progress</button></div>
   <p id="completion-feedback" class="feedback" role="status"></p>
 </section>
-<div class="lesson-nav"><a class="button secondary" href="#/start">← Start here</a><a class="button secondary" href="#/contents">All chapters →</a></div>
+<div class="lesson-nav"><a class="button secondary" href="#/start">← Start here</a><a class="button secondary" href="#/contents">All chapters</a><a class="button" href="#/chapter/2">Next chapter →</a></div>
 </div>
 
 </div>`;

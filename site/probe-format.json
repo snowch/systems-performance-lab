@@ -1,0 +1,287 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Systems Performance Lab native probe v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "format",
+    "kind",
+    "run_id",
+    "workload",
+    "probe",
+    "source_revision",
+    "collector_revision",
+    "support_revision",
+    "collected_at_utc",
+    "input",
+    "seed",
+    "target",
+    "compiler",
+    "clock",
+    "command",
+    "tools",
+    "events",
+    "observations",
+    "capabilities",
+    "units",
+    "repetitions",
+    "raw_samples",
+    "errors",
+    "policy",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "format": {
+      "const": "native-probe-v1"
+    },
+    "kind": {
+      "enum": ["local-native", "archived-native"]
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workload": {
+      "const": "telemetry-native-probes-v1"
+    },
+    "probe": {
+      "enum": [
+        "checksum",
+        "clock",
+        "cpu",
+        "memory",
+        "syscall",
+        "threads",
+        "lock",
+        "sharing",
+        "scale",
+        "copy",
+        "storage",
+        "metadata",
+        "durability",
+        "network",
+        "survey",
+        "pipeline",
+        "pipeline-workers"
+      ]
+    },
+    "source_revision": {
+      "$ref": "#/$defs/revision"
+    },
+    "collector_revision": {
+      "$ref": "#/$defs/revision"
+    },
+    "support_revision": {
+      "$ref": "#/$defs/revision"
+    },
+    "collected_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "input": {
+      "type": "object",
+      "required": ["value", "unit"],
+      "properties": {
+        "value": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        },
+        "unit": {
+          "type": "string"
+        }
+      }
+    },
+    "seed": {
+      "type": ["integer", "null"]
+    },
+    "target": {
+      "type": "object",
+      "required": ["board", "cpu", "architecture", "os", "kernel"]
+    },
+    "compiler": {
+      "type": "object",
+      "required": ["version", "flags"]
+    },
+    "clock": {
+      "type": "object",
+      "required": ["name", "resolution_ns", "origin"]
+    },
+    "command": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tools": {
+      "type": "object"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "status", "value", "unit"],
+        "properties": {
+          "status": {
+            "enum": ["available", "unavailable", "not-measured", "multiplexed"]
+          },
+          "value": {
+            "type": ["number", "null"]
+          },
+          "running_fraction": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "observations": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "text"],
+        "properties": {
+          "status": {
+            "enum": ["available", "unavailable"]
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 20000
+          }
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "required": [
+        "event_counting",
+        "event_sampling",
+        "hardware_event_counting",
+        "hardware_event_sampling",
+        "trace_read",
+        "disk_free_bytes",
+        "available_memory_bytes",
+        "monotonic_timer",
+        "probe_execution"
+      ]
+    },
+    "units": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 128,
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "repetitions": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "raw_samples": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["index", "metrics"],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "metrics": {
+            "type": "object",
+            "additionalProperties": {
+              "type": ["integer", "null"],
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "request_events": {
+            "type": "array",
+            "minItems": 24,
+            "maxItems": 24,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "scheduled",
+                "arrival",
+                "start",
+                "finish",
+                "output_start",
+                "ack",
+                "checksum",
+                "outcome"
+              ],
+              "properties": {
+                "start": {
+                  "type": ["integer", "null"],
+                  "minimum": 0
+                },
+                "finish": {
+                  "type": ["integer", "null"],
+                  "minimum": 0
+                },
+                "output_start": {
+                  "type": ["integer", "null"],
+                  "minimum": 0
+                },
+                "ack": {
+                  "type": ["integer", "null"],
+                  "minimum": 0
+                },
+                "checksum": {
+                  "type": ["integer", "null"],
+                  "minimum": 0
+                },
+                "id": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 24
+                },
+                "scheduled": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "arrival": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "outcome": {
+                  "enum": ["success", "rejected"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "policy": {
+      "type": "object",
+      "required": ["warmup", "starting_state", "ordering", "normalisation"]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "revision": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    }
+  }
+}

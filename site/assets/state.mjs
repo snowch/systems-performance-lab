@@ -15,6 +15,7 @@ const defaults = () => ({
   capture: null,
   selectedRun: 1,
   nativeCheck: null,
+  lessons: {},
 });
 export function loadState(storage) {
   try {
@@ -59,6 +60,56 @@ export function loadState(storage) {
       d.selectedRun = s.selectedRun;
     if (s.nativeCheck && typeof s.nativeCheck === "object")
       d.nativeCheck = s.nativeCheck;
+    if (
+      s.lessons &&
+      typeof s.lessons === "object" &&
+      !Array.isArray(s.lessons)
+    ) {
+      for (const [id, v] of Object.entries(s.lessons)) {
+        if (
+          !/^\d+$/.test(id) ||
+          Number(id) < 2 ||
+          Number(id) > 90 ||
+          !v ||
+          typeof v !== "object"
+        )
+          continue;
+        const next = {
+          input: typeof v.input === "string" ? v.input.slice(0, 30) : "",
+          prediction:
+            typeof v.prediction === "string" ? v.prediction.slice(0, 30) : "",
+          choice: ["0", "1", "2"].includes(v.choice) ? v.choice : "",
+          checked: v.checked === true,
+          ran: v.ran === true,
+          ranInputs: Array.isArray(v.ranInputs)
+            ? v.ranInputs.filter(Number.isSafeInteger).slice(-10)
+            : [],
+          predicted: v.predicted === true,
+          notes: typeof v.notes === "string" ? v.notes.slice(0, 8000) : "",
+          hypotheses:
+            typeof v.hypotheses === "string" ? v.hypotheses.slice(0, 8000) : "",
+          capstone: v.capstone === true,
+          nativeChecks: Array.isArray(v.nativeChecks)
+            ? v.nativeChecks.filter(
+                (n) => Number.isInteger(n) && n >= 1 && n <= 8,
+              )
+            : [],
+        };
+        if (
+          Number.isInteger(v.probeRepetition) &&
+          v.probeRepetition >= 1 &&
+          v.probeRepetition <= 20
+        )
+          next.probeRepetition = v.probeRepetition;
+        if (
+          v.nativeCapture &&
+          typeof v.nativeCapture === "object" &&
+          JSON.stringify(v.nativeCapture).length <= 262144
+        )
+          next.nativeCapture = v.nativeCapture;
+        d.lessons[id] = next;
+      }
+    }
     return d;
   } catch {
     return defaults();

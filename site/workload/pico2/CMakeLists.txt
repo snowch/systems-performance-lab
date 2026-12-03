@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.13)
+if(NOT DEFINED ENV{PICO_SDK_PATH})
+  message(FATAL_ERROR "Set PICO_SDK_PATH to the pinned Pico SDK checkout described in README.md")
+endif()
+set(PICO_BOARD pico2 CACHE STRING "Pico reference board")
+include("$ENV{PICO_SDK_PATH}/external/pico_sdk_import.cmake")
+project(systems_performance_probe C CXX ASM)
+set(CMAKE_C_STANDARD 11)
+pico_sdk_init()
+file(SHA256 "${CMAKE_CURRENT_SOURCE_DIR}/main.c" LAB_SOURCE_SHA)
+add_executable(systems_performance_probe main.c)
+target_compile_definitions(systems_performance_probe PRIVATE
+  LAB_SOURCE_SHA="${LAB_SOURCE_SHA}" LAB_SDK_VERSION="${PICO_SDK_VERSION_STRING}"
+  LAB_COMPILER_VERSION="${CMAKE_C_COMPILER_VERSION}")
+target_link_libraries(systems_performance_probe pico_stdlib)
+pico_enable_stdio_usb(systems_performance_probe 1)
+pico_enable_stdio_uart(systems_performance_probe 0)
+pico_add_extra_outputs(systems_performance_probe)

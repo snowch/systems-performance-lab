@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "format": "native-probe-v1",
+  "kind": "archived-native",
+  "run_id": "d11270c1-8f08-430b-a14a-234e1d1277ae",
+  "workload": "telemetry-native-probes-v1",
+  "probe": "storage",
+  "source_revision": "sha256:72ee8e06b6d0641de6da2fa2690f473f30c687d1cd062fa27b2a5efbef4d1e0e",
+  "collector_revision": "sha256:09fcc0f5673d73e915a2b1c71bb3e0ea150488af1a2d49119896e6f829d84f79",
+  "support_revision": "sha256:64e1f8894dd3b855facfc1aeae83a8b6caa55482be8fbdc09632f448c90faebf",
+  "collected_at_utc": "2026-12-03T22:19:50.803794+00:00",
+  "input": {
+    "value": 16,
+    "unit": "4096-byte blocks"
+  },
+  "seed": 173,
+  "target": {
+    "board": "Unspecified Linux host",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "architecture": "x86_64",
+    "os": "Linux",
+    "kernel": "6.18.64",
+    "logical_cpus": 5
+  },
+  "compiler": {
+    "version": "cc (Debian 14.2.0-19) 14.2.0",
+    "flags": [
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pthread",
+      "-g",
+      "-fno-inline"
+    ]
+  },
+  "clock": {
+    "name": "CLOCK_MONOTONIC",
+    "resolution_ns": 1,
+    "min_observed_step_ns": 60,
+    "origin": "each observation is a duration or relative timestamp; CPU clock and counter units named separately"
+  },
+  "command": "python3 native_probes.py --probe storage --input 16 --repetitions 5 --output probe.json --cc cc",
+  "tools": {
+    "python": "3.12.14",
+    "perf": null,
+    "objdump": "GNU objdump (GNU Binutils for Debian) 2.44",
+    "vmstat": "vmstat from procps-ng 4.0.4",
+    "pidstat": null,
+    "sar": null,
+    "iostat": null
+  },
+  "events": [],
+  "observations": {},
+  "capabilities": {
+    "event_counting": {
+      "status": "unavailable",
+      "exit_code": 127
+    },
+    "event_sampling": {
+      "status": "unavailable",
+      "exit_code": 127
+    },
+    "hardware_event_counting": {
+      "status": "unavailable",
+      "exit_code": 127
+    },
+    "hardware_event_sampling": {
+      "status": "unavailable",
+      "exit_code": 127
+    },
+    "trace_read": "unavailable",
+    "available_memory_bytes": 18096787456,
+    "disk_free_bytes": 31681175552,
+    "monotonic_timer": "available",
+    "probe_execution": "available"
+  },
+  "units": {
+    "blocks": "count",
+    "useful_bytes": "bytes",
+    "write_return_ns": "ns",
+    "sync_return_ns": "ns",
+    "sync_interval_ns": "ns",
+    "first_read_ns": "ns",
+    "repeat_read_ns": "ns",
+    "shuffled_read_ns": "ns",
+    "first_process_read_bytes": "bytes",
+    "repeat_process_read_bytes": "bytes",
+    "checksum": "dimensionless checksum"
+  },
+  "repetitions": 5,
+  "raw_samples": [
+    {
+      "index": 1,
+      "metrics": {
+        "blocks": 16,
+        "useful_bytes": 65536,
+        "write_return_ns": 19014,
+        "sync_return_ns": 661517,
+        "sync_interval_ns": 642503,
+        "first_read_ns": 9615,
+        "repeat_read_ns": 6405,
+        "shuffled_read_ns": 16025,
+        "first_process_read_bytes": 0,
+        "repeat_process_read_bytes": 0,
+        "checksum": 8082560
+      }
+    },
+    {
+      "index": 2,
+      "metrics": {
+        "blocks": 16,
+        "useful_bytes": 65536,
+        "write_return_ns": 19460,
+        "sync_return_ns": 679201,
+        "sync_interval_ns": 659741,
+        "first_read_ns": 7881,
+        "repeat_read_ns": 5207,
+        "shuffled_read_ns": 13895,
+        "first_process_read_bytes": 0,
+        "repeat_process_read_bytes": 0,
+        "checksum": 8082560
+      }
+    },
+    {
+      "index": 3,
+      "metrics": {
+        "blocks": 16,
+        "useful_bytes": 65536,
+        "write_return_ns": 17900,
+        "sync_return_ns": 614759,
+        "sync_interval_ns": 596859,
+        "first_read_ns": 7669,
+        "repeat_read_ns": 4339,
+        "shuffled_read_ns": 13070,
+        "first_process_read_bytes": 0,
+        "repeat_process_read_bytes": 0,
+        "checksum": 8082560
+      }
+    },
+    {
+      "index": 4,
+      "metrics": {
+        "blocks": 16,
+        "useful_bytes": 65536,
+        "write_return_ns": 17801,
+        "sync_return_ns": 605902,
+        "sync_interval_ns": 588101,
+        "first_read_ns": 6959,
+        "repeat_read_ns": 3936,
+        "shuffled_read_ns": 12053,
+        "first_process_read_bytes": 0,
+        "repeat_process_read_bytes": 0,
+        "checksum": 8082560
+      }
+    },
+    {
+      "index": 5,
+      "metrics": {
+        "blocks": 16,
+        "useful_bytes": 65536,
+        "write_return_ns": 16750,
+        "sync_return_ns": 604501,
+        "sync_interval_ns": 587751,
+        "first_read_ns": 7583,
+        "repeat_read_ns": 4082,
+        "shuffled_read_ns": 12371,
+        "first_process_read_bytes": 0,
+        "repeat_process_read_bytes": 0,
+        "checksum": 8082560
+      }
+    }
+  ],
+  "errors": [],
+  "policy": {
+    "warmup": "One discarded invocation; output/counter identities checked before emission.",
+    "starting_state": "Fresh C process or disposable Python sample directory. Ambient host load/cache uncontrolled.",
+    "ordering": "Fixed within-run variant ordering; consecutive independent repetitions, not interleaved A/B.",
+    "normalisation": "Use successful records/bytes/calls in the raw sample; missing metrics are null."
+  },
+  "limitations": [
+    "Native observations on this target only; no reference-board inference.",
+    "Not all modeled mechanisms are instrumented by this probe. Read the lesson-specific scope.",
+    "Counter access/capability varies. Null means unavailable, not zero.",
+    "Timing comparisons are observational; verify starting state, ordering, outputs and compiler code before causal claims.",
+    "File was just written; reads may be warm. /proc/self/io read_bytes is process scope, not a device measurement."
+  ],
+  "provenance": "Original bounded native run on the Linux x86-64 task host, not a Pi."
+}

@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "format": "native-probe-v1",
+  "kind": "archived-native",
+  "run_id": "99f5172e-1085-4e22-9c77-0c4b0290c782",
+  "workload": "telemetry-native-probes-v1",
+  "probe": "survey",
+  "source_revision": "sha256:72ee8e06b6d0641de6da2fa2690f473f30c687d1cd062fa27b2a5efbef4d1e0e",
+  "collector_revision": "sha256:09fcc0f5673d73e915a2b1c71bb3e0ea150488af1a2d49119896e6f829d84f79",
+  "support_revision": "sha256:64e1f8894dd3b855facfc1aeae83a8b6caa55482be8fbdc09632f448c90faebf",
+  "collected_at_utc": "2026-12-03T22:19:53.243612+00:00",
+  "input": {
+    "value": 1,
+    "unit": "snapshot"
+  },
+  "seed": null,
+  "target": {
+    "board": "Unspecified Linux host",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "architecture": "x86_64",
+    "os": "Linux",
+    "kernel": "6.18.64",
+    "logical_cpus": 5
+  },
+  "compiler": {
+    "version": "cc (Debian 14.2.0-19) 14.2.0",
+    "flags": [
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pthread",
+      "-g",
+      "-fno-inline"
+    ]
+  },
+  "clock": {
+    "name": "CLOCK_MONOTONIC",
+    "resolution_ns": 1,
+    "min_observed_step_ns": 60,
+    "origin": "each observation is a duration or relative timestamp; CPU clock and counter units named separately"
+  },
+  "command": "python3 native_probes.py --probe survey --input 1 --repetitions 5 --output probe.json --cc cc",
+  "tools": {
+    "python": "3.12.14",
+    "perf": null,
+    "objdump": "GNU objdump (GNU Binutils for Debian) 2.44",
+    "vmstat": "vmstat from procps-ng 4.0.4",
+    "pidstat": null,
+    "sar": null,
+    "iostat": null
+  },
+  "events": [],
+  "observations": {
+    "vmstat": {
+      "status": "available",
+      "text": "procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------\n r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu\n 1  0      0 17759716   3692 227920    0    0     0    16  147    0  0  0 100  0  0  0\n 0  0      0 17759884   3692 227824    0    0     0     0  162  133  0  0 100  0  0  0\n"
+    }
+  },
+  "capabilities": {
+    "event_counting": {
+      "status": "unavailable",
+      "exit_code": 127
+    },
+    "event_sampling": {
+      "status": "unavailable",
+      "exit_code": 127
+    },
+    "hardware_event_counting": {
+      "status": "unavailable",
+      "exit_code": 127
+    },
+    "hardware_event_sampling": {
+      "status": "unavailable",
+      "exit_code": 127
+    },
+    "trace_read": "unavailable",
+    "available_memory_bytes": 18117656576,
+    "disk_free_bytes": 31681175552,
+    "monotonic_timer": "available",
+    "probe_execution": "available"
+  },
+  "units": {
+    "host_available_memory_bytes": "bytes",
+    "process_rss_bytes": "bytes",
+    "cgroup_memory_current_bytes": "bytes",
+    "cgroup_memory_max_bytes": "bytes",
+    "cgroup_memory_unlimited": "count",
+    "cgroup_cpu_quota_us": "\u00b5s",
+    "cgroup_cpu_period_us": "\u00b5s",
+    "cgroup_cpu_unlimited": "count",
+    "cgroup_memory_some_pressure_total_us": "\u00b5s",
+    "host_memory_some_pressure_total_us": "\u00b5s",
+    "cgroup_cpu_usage_us": "\u00b5s",
+    "cgroup_throttled_us": "\u00b5s",
+    "cgroup_throttle_count": "count",
+    "cgroup_oom_events": "count",
+    "process_minor_faults": "faults",
+    "process_major_faults": "faults",
+    "host_runnable_tasks": "count",
+    "logical_cpus": "count"
+  },
+  "repetitions": 5,
+  "raw_samples": [
+    {
+      "index": 1,
+      "metrics": {
+        "host_available_memory_bytes": 18105016320,
+        "process_rss_bytes": 14991360,
+        "cgroup_memory_current_bytes": 278851584,
+        "cgroup_memory_max_bytes": 17179869184,
+        "cgroup_memory_unlimited": 0,
+        "cgroup_cpu_quota_us": 400000,
+        "cgroup_cpu_period_us": 100000,
+        "cgroup_cpu_unlimited": 0,
+        "cgroup_memory_some_pressure_total_us": null,
+        "host_memory_some_pressure_total_us": null,
+        "cgroup_cpu_usage_us": 362629207,
+        "cgroup_throttled_us": 138197,
+        "cgroup_throttle_count": 13,
+        "cgroup_oom_events": 0,
+        "process_minor_faults": 4003,
+        "process_major_faults": 0,
+        "host_runnable_tasks": 1,
+        "logical_cpus": 5
+      }
+    },
+    {
+      "index": 2,
+      "metrics": {
+        "host_available_memory_bytes": 18105016320,
+        "process_rss_bytes": 14991360,
+        "cgroup_memory_current_bytes": 278851584,
+        "cgroup_memory_max_bytes": 17179869184,
+        "cgroup_memory_unlimited": 0,
+        "cgroup_cpu_quota_us": 400000,
+        "cgroup_cpu_period_us": 100000,
+        "cgroup_cpu_unlimited": 0,
+        "cgroup_memory_some_pressure_total_us": null,
+        "host_memory_some_pressure_total_us": null,
+        "cgroup_cpu_usage_us": 362629649,
+        "cgroup_throttled_us": 138197,
+        "cgroup_throttle_count": 13,
+        "cgroup_oom_events": 0,
+        "process_minor_faults": 4003,
+        "process_major_faults": 0,
+        "host_runnable_tasks": 1,
+        "logical_cpus": 5
+      }
+    },
+    {
+      "index": 3,
+      "metrics": {
+        "host_available_memory_bytes": 18105016320,
+        "process_rss_bytes": 14991360,
+        "cgroup_memory_current_bytes": 278851584,
+        "cgroup_memory_max_bytes": 17179869184,
+        "cgroup_memory_unlimited": 0,
+        "cgroup_cpu_quota_us": 400000,
+        "cgroup_cpu_period_us": 100000,
+        "cgroup_cpu_unlimited": 0,
+        "cgroup_memory_some_pressure_total_us": null,
+        "host_memory_some_pressure_total_us": null,
+        "cgroup_cpu_usage_us": 362630073,
+        "cgroup_throttled_us": 138197,
+        "cgroup_throttle_count": 13,
+        "cgroup_oom_events": 0,
+        "process_minor_faults": 4003,
+        "process_major_faults": 0,
+        "host_runnable_tasks": 1,
+        "logical_cpus": 5
+      }
+    },
+    {
+      "index": 4,
+      "metrics": {
+        "host_available_memory_bytes": 18105016320,
+        "process_rss_bytes": 14991360,
+        "cgroup_memory_current_bytes": 278851584,
+        "cgroup_memory_max_bytes": 17179869184,
+        "cgroup_memory_unlimited": 0,
+        "cgroup_cpu_quota_us": 400000,
+        "cgroup_cpu_period_us": 100000,
+        "cgroup_cpu_unlimited": 0,
+        "cgroup_memory_some_pressure_total_us": null,
+        "host_memory_some_pressure_total_us": null,
+        "cgroup_cpu_usage_us": 362630410,
+        "cgroup_throttled_us": 138197,
+        "cgroup_throttle_count": 13,
+        "cgroup_oom_events": 0,
+        "process_minor_faults": 4003,
+        "process_major_faults": 0,
+        "host_runnable_tasks": 1,
+        "logical_cpus": 5
+      }
+    },
+    {
+      "index": 5,
+      "metrics": {
+        "host_available_memory_bytes": 18105016320,
+        "process_rss_bytes": 14991360,
+        "cgroup_memory_current_bytes": 278851584,
+        "cgroup_memory_max_bytes": 17179869184,
+        "cgroup_memory_unlimited": 0,
+        "cgroup_cpu_quota_us": 400000,
+        "cgroup_cpu_period_us": 100000,
+        "cgroup_cpu_unlimited": 0,
+        "cgroup_memory_some_pressure_total_us": null,
+        "host_memory_some_pressure_total_us": null,
+        "cgroup_cpu_usage_us": 362630792,
+        "cgroup_throttled_us": 138197,
+        "cgroup_throttle_count": 13,
+        "cgroup_oom_events": 0,
+        "process_minor_faults": 4003,
+        "process_major_faults": 0,
+        "host_runnable_tasks": 1,
+        "logical_cpus": 5
+      }
+    }
+  ],
+  "errors": [],
+  "policy": {
+    "warmup": "One discarded invocation; output/counter identities checked before emission.",
+    "starting_state": "Fresh C process or disposable Python sample directory. Ambient host load/cache uncontrolled.",
+    "ordering": "Fixed within-run variant ordering; consecutive independent repetitions, not interleaved A/B.",
+    "normalisation": "Use successful records/bytes/calls in the raw sample; missing metrics are null."
+  },
+  "limitations": [
+    "Native observations on this target only; no reference-board inference.",
+    "Not all modeled mechanisms are instrumented by this probe. Read the lesson-specific scope.",
+    "Counter access/capability varies. Null means unavailable, not zero.",
+    "Timing comparisons are observational; verify starting state, ordering, outputs and compiler code before causal claims.",
+    "Read-only snapshots; not synchronized counter deltas. Unlimited limits have a separate 1/0/null flag. Pressure totals are cumulative, not interval rates."
+  ],
+  "provenance": "Original bounded native run on the Linux x86-64 task host, not a Pi."
+}

@@ -38,10 +38,13 @@
         "Native raw timestamps and metadata validate",
         "Independent assessment explains queue versus internal wait"
       ],
+      "nativePath": "queue",
+      "specialistExtension": null,
+      "nativeExtension": "Matching native FIFO harness",
       "verification": {
         "browser": "implemented",
         "capture": "available — Linux x86_64",
-        "nativeRunner": "implemented",
+        "nativeRunner": "implemented (FIFO)",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -57,17 +60,39 @@
       "prerequisites": [
         1
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Compute waiting and service from event timestamps."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "R2 service",
+          "default": 4,
+          "min": 1,
+          "max": 12,
+          "units": "logical ms"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict R2 latency (ms)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "queue",
+      "specialistExtension": null,
+      "nativeExtension": "Use the native FIFO collector and subtract each raw arrival, start, finish and ack on the same clock. Compare repeat variation, not logical numbers.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — queue",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -83,17 +108,39 @@
       "prerequisites": [
         2
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Reconcile arrivals, completions, errors and outstanding requests."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Terminal errors",
+          "default": 7,
+          "min": 0,
+          "max": 22,
+          "units": "records"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict final outstanding records",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "pipeline-workers",
+      "specialistExtension": null,
+      "nativeExtension": "Count all outcomes at the same interval boundary. The supplied queue emits exactly three successful checksums; add an explicit error field for a future failure variant. Do not infer error counts from latency.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — pipeline-workers",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -109,17 +156,39 @@
       "prerequisites": [
         3
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Compare equal medians with different p99."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "B tail latency",
+          "default": 80,
+          "min": 5,
+          "max": 200,
+          "units": "logical ms"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict B p99 (ms)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "pipeline",
+      "specialistExtension": null,
+      "nativeExtension": "Collect independent native request runs. Each archive contains only three requests per run; nearest-rank p99 of three is the maximum, not a reliable high-tail estimate. Report count and the estimation limitation.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — pipeline",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -135,17 +204,39 @@
       "prerequisites": [
         4
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Increase offered load and identify the first growing queue."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Offered load",
+          "default": 9,
+          "min": 1,
+          "max": 15,
+          "units": "records/s"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict queue B after second 6",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "pipeline",
+      "specialistExtension": null,
+      "nativeExtension": "Sweep a controlled arrival rate and record per-stage arrivals, completions and queue occupancy. The first tiny FIFO runner is not a sustained two-stage capacity test.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — pipeline",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -161,17 +252,39 @@
       "prerequisites": [
         5
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Use request and resource signals to choose a test."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Worker CPU time",
+          "default": 3,
+          "min": 0,
+          "max": 9,
+          "units": "seconds"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict worker non-CPU seconds",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "threads",
+      "specialistExtension": null,
+      "nativeExtension": "Inspect per-thread CPU and elapsed time with the bounded thread probe, then correlate request/error and device observations at matched load. Host utilization alone cannot identify the collector.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — threads",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -187,17 +300,39 @@
       "prerequisites": [
         6
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Specify a percentile, load, interval and acceptable loss."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Two slow successes",
+          "default": 30,
+          "min": 8,
+          "max": 80,
+          "units": "logical ms"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict first-window loss percentage",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "pipeline",
+      "specialistExtension": null,
+      "nativeExtension": "Set target before workload execution. Use raw timestamps to compute sample percentile and reconcile errors; only three records per run are captured here, so a production service-target test remains unverified.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — pipeline",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -213,17 +348,39 @@
       "prerequisites": [
         7
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Run a checksum in WASM and native C; identify portable observations."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Record count",
+          "default": 32,
+          "min": 1,
+          "max": 256,
+          "units": "records"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-wasm-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict checksum for the chosen record count",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "checksum",
+      "specialistExtension": null,
+      "nativeExtension": "Use the exact chosen record count in C and WASM. Verify both sum i mod 17 and report clocks separately; no cross-target timing claim.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — checksum",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -239,19 +396,41 @@
       "prerequisites": [
         8
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Estimate timer resolution and measurement overhead."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Batch operations",
+          "default": 16,
+          "min": 1,
+          "max": 256,
+          "units": "operations"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict observed batched interval (ns)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "clock",
+      "specialistExtension": null,
+      "nativeExtension": "Estimate timer nominal resolution and minimum observed positive step. Compare empty bracket with a larger batch; minimum observed step includes observation overhead.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — clock",
         "physicalPi5": "untested",
-        "pico2": "untested",
+        "pico2": "firmware supplied; untested",
         "milkVDuo": "untested"
       }
     },
@@ -265,17 +444,39 @@
       "prerequisites": [
         9
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Inspect generated code for eliminated work."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Source loop iterations",
+          "default": 100,
+          "min": 1,
+          "max": 1000,
+          "units": "iterations"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict model emitted additions for unused variant",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "checksum",
+      "specialistExtension": null,
+      "nativeExtension": "Compile the owned complete workload with different optimization levels, run checksum identity and inspect generated instructions. The native collector pins its own exact flags independently.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — checksum",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -291,17 +492,39 @@
       "prerequisites": [
         10
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Compare cold, warm-up and steady-state work."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Initialization cost",
+          "default": 20,
+          "min": 0,
+          "max": 100,
+          "units": "logical ms"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict first total (ms)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "memory",
+      "specialistExtension": null,
+      "nativeExtension": "Repeat fresh and warmed phases without privileged cache dropping. Measure the allocation, first write and repeat access separately; the memory probe provides real phase boundaries.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — memory",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -317,17 +540,39 @@
       "prerequisites": [
         11
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Interleave A/B runs and expose drift."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Drift per run",
+          "default": 2,
+          "min": 0,
+          "max": 10,
+          "units": "ms"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict blocked-order B−A (ms)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "cpu",
+      "specialistExtension": null,
+      "nativeExtension": "Run alternating A/B and B/A order with independent processes. Save each raw file, timestamps and environment; do not compare only the fastest. Changing probe kind changes work; use a matched source variant.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — cpu",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -343,17 +588,39 @@
       "prerequisites": [
         12
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Report effect, spread, count and uncertainty."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "B shift",
+          "default": 2,
+          "min": -5,
+          "max": 5,
+          "units": "ms"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict mean paired difference (ms)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "clock",
+      "specialistExtension": null,
+      "nativeExtension": "For an independent paired A/B study, compute differences in per-run metrics, mean, sample SD and a method-appropriate interval. Do not use request samples as run replicates. The bracket archive demonstrates repetition spread only.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — clock",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -369,17 +636,39 @@
       "prerequisites": [
         13
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Compare scheduled and actual starts."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Service duration",
+          "default": 5,
+          "min": 1,
+          "max": 20,
+          "units": "logical ms"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict R5 scheduled latency (ms)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "pipeline",
+      "specialistExtension": null,
+      "nativeExtension": "Native queue producer advances absolute scheduled deadlines; subtract its actual arrival offsets from scheduled [0,1,2] ms. Check actual starts rather than assuming the generator reached its offered schedule.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — pipeline",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -395,17 +684,39 @@
       "prerequisites": [
         14
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Reconcile occupancy, arrival rate and residence time."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Mean residence",
+          "default": 2,
+          "min": 1,
+          "max": 10,
+          "units": "seconds"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict mean occupancy (records)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "pipeline",
+      "specialistExtension": null,
+      "nativeExtension": "For a longer stable run, integrate the outstanding count over the matching boundary and compare L with completed rate × residence. The tiny transient queue requires boundary accounting.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — pipeline",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -421,17 +732,39 @@
       "prerequisites": [
         15
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Compare thread execution time and elapsed time."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Worker B CPU",
+          "default": 45,
+          "min": 0,
+          "max": 100,
+          "units": "ms"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict total process CPU ms",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "threads",
+      "specialistExtension": null,
+      "nativeExtension": "Compare thread CLOCK_THREAD_CPUTIME_ID with monotonic wall intervals, and verify equal checked work.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — threads",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -447,17 +780,39 @@
       "prerequisites": [
         16
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Normalise perf stat totals by completed records."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "B instructions/record",
+          "default": 3,
+          "min": 1,
+          "max": 20,
+          "units": "instructions"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict B cycles/record",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "cpu",
+      "specialistExtension": null,
+      "nativeExtension": "Compile the owned CPU probe; if perf is authorized, count cycles and instructions and normalize by printed records/elements. The collector attempts these events and preserves unavailable states.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — cpu",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -473,17 +828,39 @@
       "prerequisites": [
         17
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Use perf record and report to identify a hot call path."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Checksum samples",
+          "default": 55,
+          "min": 0,
+          "max": 70,
+          "units": "samples"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict output sample share (%)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "cpu",
+      "specialistExtension": null,
+      "nativeExtension": "An actual sample recording needs perf-event sampling permission and adequate duration. The collector attempts perf record/report on its own process; missing samples are unavailable, not a model profile.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — cpu",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -499,17 +876,39 @@
       "prerequisites": [
         18
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Connect annotated instructions to source and compiler flags."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Unroll group",
+          "default": 4,
+          "min": 1,
+          "max": 12,
+          "units": "elements"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict grouped total instructions",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "cpu",
+      "specialistExtension": null,
+      "nativeExtension": "Inspect the actual binary and matching compiler flags. The CPU probe archives objdump output. Where permitted, use perf record and annotate only the owned lab binary.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — cpu",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -525,17 +924,39 @@
       "prerequisites": [
         19
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Compare independent accumulators and a dependent chain."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Independent accumulators",
+          "default": 4,
+          "min": 1,
+          "max": 16,
+          "units": "chains"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict independent logical cycles",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "cpu",
+      "specialistExtension": null,
+      "nativeExtension": "Use equal sums, same elements and source flags. Inspect disassembly; compiler may vectorize either variant. Repeated timings are not a direct dependency event count.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — cpu",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -551,17 +972,39 @@
       "prerequisites": [
         20
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Step a pipeline and test a qualitative prediction."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Load ready cycle",
+          "default": 6,
+          "min": 2,
+          "max": 20,
+          "units": "logical cycles"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict independent finish out of order",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "cpu",
+      "specialistExtension": null,
+      "nativeExtension": "Use the serial and multiple-accumulator workload as a qualitative prediction test; if output or instructions differ, interpret actual code first.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — cpu",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -577,17 +1020,39 @@
       "prerequisites": [
         21
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Hold useful work constant and verify the branch."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Outcome block length",
+          "default": 4,
+          "min": 1,
+          "max": 32,
+          "units": "records"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict block pattern mispredictions",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "cpu",
+      "specialistExtension": null,
+      "nativeExtension": "Inspect actual branch instruction and match branch outcomes/work before interpreting branch-miss events. The CPU archive does not include a verified branch-pattern comparison.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — cpu",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -603,17 +1068,39 @@
       "prerequisites": [
         22
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Compare scalar and SIMD results and cost per element."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Lanes",
+          "default": 4,
+          "min": 1,
+          "max": 16,
+          "units": "elements"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict grouped body instructions",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "cpu",
+      "specialistExtension": null,
+      "nativeExtension": "Compare scalar compilation with vectorization enabled/disabled at equal output. Verify actual generated SIMD by disassembly; flags are compiler-specific.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — cpu",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -629,17 +1116,39 @@
       "prerequisites": [
         23
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Record frequency and temperature with sustained load."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Late frequency",
+          "default": 1000,
+          "min": 500,
+          "max": 3000,
+          "units": "MHz"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict late time (ms)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "cpu",
+      "specialistExtension": null,
+      "nativeExtension": "Record available numeric CPU-frequency and thermal sensors with repeats. Missing sensors are null; a short bounded probe is not sustained thermal verification.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — cpu",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -655,19 +1164,41 @@
       "prerequisites": [
         24
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Vary stride at equal useful work."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Byte stride",
+          "default": 16,
+          "min": 1,
+          "max": 128,
+          "units": "bytes"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict unique lines for stride",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "memory",
+      "specialistExtension": null,
+      "nativeExtension": "Native memory probe performs equal useful byte reads at two strides. Verify actual line size and footprint; source checksums differ because addresses differ, not because useful byte count changes.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — memory",
         "physicalPi5": "untested",
-        "pico2": "untested",
+        "pico2": "firmware supplied; untested",
         "milkVDuo": "untested"
       }
     },
@@ -681,17 +1212,39 @@
       "prerequisites": [
         25
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Sweep footprint and identify changes in access cost."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Working set",
+          "default": 12,
+          "min": 1,
+          "max": 32,
+          "units": "lines"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict repeat-pass misses",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "memory",
+      "specialistExtension": null,
+      "nativeExtension": "Sweep page counts with safe small allocations, repeat passes and record page size. Distinguish cache transitions from first-touch faults; a cache-size conclusion needs matching access pattern and counters.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — memory",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -707,17 +1260,37 @@
       "prerequisites": [
         26
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Vary cache associativity and classify misses."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Associativity exponent",
+          "default": 0,
+          "min": 0,
+          "max": 3,
+          "units": "log₂(ways)"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model"
+      ],
+      "supportedTargets": [
+        "browser",
+        "specialized Linux extension (unverified)"
+      ],
+      "acceptanceChecks": [
+        "Predict access 3 hit flag",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": null,
+      "specialistExtension": null,
+      "nativeExtension": "Inspect real cache topology by read-only sysfs if available. The associativity model remains separate; do not infer measured misses from model lines.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "mechanism-specific capture pending",
+        "nativeRunner": "extension instructions; unverified",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -733,17 +1306,39 @@
       "prerequisites": [
         27
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Compare dependent pointer chasing with independent reads."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Outstanding requests",
+          "default": 16,
+          "min": 1,
+          "max": 64,
+          "units": "requests"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict independent logical cycles",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "memory",
+      "specialistExtension": null,
+      "nativeExtension": "Construct equal-count dependent and independent traversals in an owned small allocation. Native memory probe illustrates actual strides and first/repeat access, not pointer-chain latency.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — memory",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -759,17 +1354,39 @@
       "prerequisites": [
         28
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Shuffle access order at constant footprint."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Lines visited",
+          "default": 24,
+          "min": 2,
+          "max": 64,
+          "units": "lines"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict forward demand misses",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "memory",
+      "specialistExtension": null,
+      "nativeExtension": "Use an equal-size deterministic permutation and sequential traversal, with identical access counts and observable outputs. Actual prefetch events are target-specific and optional.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — memory",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -785,17 +1402,39 @@
       "prerequisites": [
         29
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Vary pages touched while controlling cache footprint."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Distinct pages",
+          "default": 12,
+          "min": 1,
+          "max": 32,
+          "units": "pages"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict repeat TLB misses",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "memory",
+      "specialistExtension": null,
+      "nativeExtension": "Record actual page size and map the same useful data bytes over different pages; verify translation events before claiming TLB attribution. No hardware-counter fixture is fabricated.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — memory",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -811,17 +1450,39 @@
       "prerequisites": [
         30
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Compare allocation, first write, repeat pass and faults."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Pages",
+          "default": 16,
+          "min": 1,
+          "max": 64,
+          "units": "pages"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict first-write minor faults",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "memory",
+      "specialistExtension": null,
+      "nativeExtension": "Use the native mapping, first write and repeat-read intervals/faults; no cache dropping or memory exhaustion.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — memory",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -837,17 +1498,39 @@
       "prerequisites": [
         31
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Bound memory and observe residency, reclaim and swap."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Resident budget",
+          "default": 32,
+          "min": 8,
+          "max": 64,
+          "units": "pages"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict repeat refills",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "memory",
+      "specialistExtension": null,
+      "nativeExtension": "Check available memory, pressure and swap first. Use the small bounded probe only; stress of a shared host is not required. Read PSI and reclaim counters without changing host settings.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — memory",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -863,17 +1546,38 @@
       "prerequisites": [
         32
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Verify page size and compare local and remote NUMA memory."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Remote fraction",
+          "default": 50,
+          "min": 0,
+          "max": 100,
+          "units": "%"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "local-native-extension"
+      ],
+      "supportedTargets": [
+        "browser",
+        "specialized Linux extension (unverified)"
+      ],
+      "acceptanceChecks": [
+        "Predict mixed average latency (ns)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": null,
+      "specialistExtension": "numa",
+      "nativeExtension": "Only on a verified multi-node host, inspect NUMA topology and page placement. Use a bounded workload, verified allocation affinity, and matched local/remote placement; no single-node claim.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "mechanism-specific capture pending",
+        "nativeRunner": "specialist extension runner — numa (unverified on target)",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -889,17 +1593,39 @@
       "prerequisites": [
         33
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Compare a syscall with a library or vDSO path."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Kernel entry overhead",
+          "default": 100,
+          "min": 0,
+          "max": 500,
+          "units": "logical ns"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict syscall total (ns)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "syscall",
+      "specialistExtension": null,
+      "nativeExtension": "Compare actual explicit Linux clock_gettime syscall with library call of the same API; both must return monotonically ordered results. Library implementation may or may not use vDSO.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — syscall",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -915,17 +1641,38 @@
       "prerequisites": [
         34
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Measure wake-up to scheduled execution."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Scheduled time",
+          "default": 7,
+          "min": 2,
+          "max": 20,
+          "units": "logical ms"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "local-native-extension"
+      ],
+      "supportedTargets": [
+        "browser",
+        "specialized Linux extension (unverified)"
+      ],
+      "acceptanceChecks": [
+        "Predict wake-to-run delay (ms)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": null,
+      "specialistExtension": "trace-sched",
+      "nativeExtension": "On an authorized owned Linux test host, inspect tracepoint formats and availability; actual wake-to-run requires matched task IDs, clock and loss checks. Do not change global trace settings to bypass permissions.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "mechanism-specific capture pending",
+        "nativeRunner": "specialist extension runner — trace-sched (unverified on target)",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -941,17 +1688,39 @@
       "prerequisites": [
         35
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Decompose signalling, scheduling and execution."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Dispatch delay",
+          "default": 4,
+          "min": 0,
+          "max": 20,
+          "units": "logical ms"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict round trip (ms)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "queue",
+      "specialistExtension": null,
+      "nativeExtension": "The native FIFO measures combined dispatch delay and elapsed service. To split signaling and runnable delay, add monotonic signal timestamps and supported scheduler events.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — queue",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -967,17 +1736,39 @@
       "prerequisites": [
         36
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Identify the wait and wake event."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Completion timestamp",
+          "default": 10,
+          "min": 2,
+          "max": 30,
+          "units": "logical ms"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict blocked duration (ms)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "queue",
+      "specialistExtension": null,
+      "nativeExtension": "Read the native condition-wait predicate and exact queue timestamps. Correlate blocked intervals with verified wake events on a permitted target.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — queue",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -993,17 +1784,39 @@
       "prerequisites": [
         37
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Compare adjacent and padded counters."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Counter spacing",
+          "default": 8,
+          "min": 8,
+          "max": 128,
+          "units": "bytes"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict transfers for chosen spacing",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "sharing",
+      "specialistExtension": null,
+      "nativeExtension": "Run correct adjacent and padded atomics. Verify actual spacing, cache coherency-line size and whether workers ran on different cores before inferring false sharing.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — sharing",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1019,17 +1832,39 @@
       "prerequisites": [
         38
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Compare correct atomic communication strategies."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Records per publication",
+          "default": 8,
+          "min": 1,
+          "max": 64,
+          "units": "records"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict batched atomic operations",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "queue",
+      "specialistExtension": null,
+      "nativeExtension": "Review the native mutex/condition-variable source for happens-before. Compare correct publication strategies only; use matching output and record actual synchronization operations.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — queue",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1045,17 +1880,39 @@
       "prerequisites": [
         39
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Vary critical-section duration and measure wait."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Critical section",
+          "default": 3,
+          "min": 1,
+          "max": 20,
+          "units": "logical ms"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict thread 4 wait (ms)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "lock",
+      "specialistExtension": null,
+      "nativeExtension": "Compare acquisition wait and lock-held intervals across two threads; acquisition order and placement vary. To test section duration, change one bounded work count under the lock and rebuild.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — lock",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1071,19 +1928,40 @@
       "prerequisites": [
         40
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Correlate interrupts and application latency."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Interrupt CPU per affected slot",
+          "default": 3,
+          "min": 0,
+          "max": 6,
+          "units": "logical ms"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "local-native-extension"
+      ],
+      "supportedTargets": [
+        "browser",
+        "specialized Linux extension (unverified)"
+      ],
+      "acceptanceChecks": [
+        "Predict affected slot latency (ms)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": null,
+      "specialistExtension": "trace-sched",
+      "nativeExtension": "On an owned host, read interrupt counters before/after the bounded workload, align with request intervals and verify CPU scope. Counts are not time.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "mechanism-specific capture pending",
+        "nativeRunner": "specialist extension runner — trace-sched (unverified on target)",
         "physicalPi5": "untested",
-        "pico2": "untested",
+        "pico2": "firmware supplied; untested",
         "milkVDuo": "untested"
       }
     },
@@ -1097,17 +1975,39 @@
       "prerequisites": [
         41
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Sweep workers and test Amdahl’s prediction."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Workers",
+          "default": 4,
+          "min": 1,
+          "max": 32,
+          "units": "workers"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict chosen-worker modeled speedup",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "scale",
+      "specialistExtension": null,
+      "nativeExtension": "Sweep worker counts while keeping total elements and verified output fixed. Thread creation overhead is included; repeat and compare same successful work.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — scale",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1123,17 +2023,39 @@
       "prerequisites": [
         42
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Distinguish write return and durability request."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Sync completes",
+          "default": 8,
+          "min": 1,
+          "max": 30,
+          "units": "logical ms"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict durable-policy ack time (ms)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "storage",
+      "specialistExtension": null,
+      "nativeExtension": "Use a disposable file. Inspect write-return and sync-return offsets; read back the bytes. A successful sync requests durability; power-loss testing is not part of this runner.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — storage",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1149,17 +2071,40 @@
       "prerequisites": [
         43
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Compare bounded file-backed fio jobs at matched size."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Random setup per block",
+          "default": 4,
+          "min": 0,
+          "max": 20,
+          "units": "logical ms"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native",
+        "local-native-extension"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict nonsequential time (ms)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "storage",
+      "specialistExtension": "fio-pattern",
+      "nativeExtension": "Use matched bounded file-backed reads. Optional fio on an owned host: create one temporary directory, keep size/block count equal, record cache policy and remove the directory. No raw device.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — storage + specialist extension",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1175,17 +2120,38 @@
       "prerequisites": [
         44
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Find the IOPS plateau and rising p99."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Queue depth",
+          "default": 8,
+          "min": 1,
+          "max": 32,
+          "units": "operations"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "local-native-extension"
+      ],
+      "supportedTargets": [
+        "browser",
+        "specialized Linux extension (unverified)"
+      ],
+      "acceptanceChecks": [
+        "Predict chosen IOPS",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": null,
+      "specialistExtension": "fio-depth",
+      "nativeExtension": "With fio installed and a disposable directory, compare bounded IOPS/latency at depths 1,4,8 using the same ioengine, size, block size and cache policy. Async support must be verified; do not change raw devices.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "mechanism-specific capture pending",
+        "nativeRunner": "specialist extension runner — fio-depth (unverified on target)",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1201,17 +2167,39 @@
       "prerequisites": [
         45
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Use process and device counters to identify caching."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Cached pages",
+          "default": 48,
+          "min": 0,
+          "max": 64,
+          "units": "pages"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict repeat device bytes",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "storage",
+      "specialistExtension": null,
+      "nativeExtension": "Native file probe reads its newly written file twice. Inspect process read_bytes (may be unavailable or zero from caching) and logical bytes. It does not establish cold device reads.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — storage",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1227,17 +2215,38 @@
       "prerequisites": [
         46
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Verify alignment and support at equal bytes."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Offset sectors (512 B)",
+          "default": 1,
+          "min": 0,
+          "max": 16,
+          "units": "sectors"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "local-native-extension"
+      ],
+      "supportedTargets": [
+        "browser",
+        "specialized Linux extension (unverified)"
+      ],
+      "acceptanceChecks": [
+        "Predict direct-model accepted flag",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": null,
+      "specialistExtension": "fio-direct",
+      "nativeExtension": "Verify direct-I/O support and actual required alignment on a disposable regular file. Compare equal successful bytes and report EINVAL/unsupported explicitly. The simple buffered capture is not direct-I/O evidence.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "mechanism-specific capture pending",
+        "nativeRunner": "specialist extension runner — fio-direct (unverified on target)",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1253,17 +2262,39 @@
       "prerequisites": [
         47
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Compare many small files and packed records."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Records per file",
+          "default": 12,
+          "min": 1,
+          "max": 120,
+          "units": "records"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict packed file count",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "metadata",
+      "specialistExtension": null,
+      "nativeExtension": "Compare individual and packed files of exactly equal contents. This probe times write/create/close without durability; cleanup is automatic.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — metadata",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1279,17 +2310,39 @@
       "prerequisites": [
         48
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Vary fsync frequency and identify durable acknowledgements."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Records per fsync",
+          "default": 4,
+          "min": 1,
+          "max": 12,
+          "units": "records"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict sync calls",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "durability",
+      "specialistExtension": null,
+      "nativeExtension": "Compare one fsync per record against grouped synchronization with identical verified contents. State which acknowledgements are covered by completed syncs.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — durability",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1305,17 +2358,39 @@
       "prerequisites": [
         49
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Relate dirty pages to foreground stalls."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Write rate per slot",
+          "default": 7,
+          "min": 1,
+          "max": 16,
+          "units": "MiB"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict sixth-slot dirty MiB",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "storage",
+      "specialistExtension": null,
+      "nativeExtension": "Read Dirty and Writeback in /proc/meminfo before/after a small disposable-file run. Avoid global dirty-page changes or host cache clearing; sustained writeback verification requires matched intervals.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — storage",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1331,17 +2406,38 @@
       "prerequisites": [
         50
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Compare sync and io_uring at matched concurrency."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Concurrent submissions",
+          "default": 4,
+          "min": 1,
+          "max": 8,
+          "units": "requests"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "local-native-extension"
+      ],
+      "supportedTargets": [
+        "browser",
+        "specialized Linux extension (unverified)"
+      ],
+      "acceptanceChecks": [
+        "Predict overlapped total (ms)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": null,
+      "specialistExtension": "fio-async",
+      "nativeExtension": "Check available fio engines and io_uring capability on an owned host. Use only a bounded disposable regular file, matched total bytes/concurrency, and verify checksums. Model overlap is not an actual io_uring result.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "mechanism-specific capture pending",
+        "nativeRunner": "specialist extension runner — fio-async (unverified on target)",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1357,17 +2453,39 @@
       "prerequisites": [
         51
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Separate application cost from physical link effects."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Link one-way delay",
+          "default": 2,
+          "min": 0,
+          "max": 20,
+          "units": "logical ms"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict two-endpoint RTT (ms)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "network",
+      "specialistExtension": null,
+      "nativeExtension": "The native TCP echo binds only to 127.0.0.1 and verifies payloads; records round-trip times on one clock.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — network",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1383,17 +2501,39 @@
       "prerequisites": [
         52
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Distinguish RTT and one-way latency."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Outbound path",
+          "default": 7,
+          "min": 1,
+          "max": 30,
+          "units": "logical ms"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict RTT (ms)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "network",
+      "specialistExtension": null,
+      "nativeExtension": "Use the local echo as RTT evidence. A two-host extension is opt-in and requires two reader-owned endpoints and independent clock calibration for one-way timing.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — network",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1409,17 +2549,39 @@
       "prerequisites": [
         53
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Compare payload, transmitted bytes and CPU."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Payload",
+          "default": 256,
+          "min": 16,
+          "max": 1500,
+          "units": "bytes/message"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict modeled transmitted bytes/s",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "network",
+      "specialistExtension": null,
+      "nativeExtension": "Compare useful echoed bytes, elapsed and process CPU at matched messages. Physical-link bytes require interface counters on an owned two-host path, not loopback.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — network",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1435,17 +2597,37 @@
       "prerequisites": [
         54
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Interpret retransmissions, RTT and congestion window."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Loss RTT",
+          "default": 4,
+          "min": 1,
+          "max": 8,
+          "units": "rounds"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model"
+      ],
+      "supportedTargets": [
+        "browser",
+        "specialized Linux extension (unverified)"
+      ],
+      "acceptanceChecks": [
+        "Predict retransmissions in round 4",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": null,
+      "specialistExtension": null,
+      "nativeExtension": "On a controlled owned TCP connection, inspect ss -tin for RTT, cwnd and retransmits with the exact socket scope. A short loopback echo is not congestion evidence.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "mechanism-specific capture pending",
+        "nativeRunner": "extension instructions; unverified",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1461,17 +2643,39 @@
       "prerequisites": [
         55
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Follow backpressure to producers."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Receiver drain",
+          "default": 3,
+          "min": 1,
+          "max": 10,
+          "units": "records/tick"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict producer backlog after tick 6",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "network",
+      "specialistExtension": null,
+      "nativeExtension": "Add a bounded receiver delay only to a loopback experiment, record send durations and pending bytes, and ensure timeout and cleanup. Current echo captures healthy request/response, not backpressure.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — network",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1487,17 +2691,39 @@
       "prerequisites": [
         56
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Measure packet rate, batching wait and interrupts."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Records per message",
+          "default": 10,
+          "min": 1,
+          "max": 60,
+          "units": "records"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict messages at chosen batch size",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "network",
+      "specialistExtension": null,
+      "nativeExtension": "Run matched message count at two payload sizes, compare verified application bytes/RTT/CPU. Physical packet/interrupt evidence needs device and offload checks.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — network",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1513,17 +2739,39 @@
       "prerequisites": [
         57
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Distinguish setup, backlog and steady state."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Setup capacity",
+          "default": 8,
+          "min": 1,
+          "max": 32,
+          "units": "connections/tick"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict pending setup after fourth interval",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "network",
+      "specialistExtension": null,
+      "nativeExtension": "Compare recorded connection setup against steady echo RTT; bounded concurrent connection scaling is a separate extension. No external hosts are contacted.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — network",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1539,17 +2787,40 @@
       "prerequisites": [
         58
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Use vmstat, pidstat, sar and iostat to select a test."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Pending disk requests",
+          "default": 12,
+          "min": 0,
+          "max": 40,
+          "units": "requests"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native",
+        "local-native-extension"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict pending disk requests",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "survey",
+      "specialistExtension": "host-survey",
+      "nativeExtension": "If installed, survey system with short vmstat/sar/iostat intervals and pidstat filtered to your own process PID. Keep scopes and interval aligned; the runner captures actual scoped procfs readings.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — survey + specialist extension",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1565,17 +2836,39 @@
       "prerequisites": [
         59
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Compare totals, uncertainty and multiplexing."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Counter running fraction",
+          "default": 50,
+          "min": 10,
+          "max": 100,
+          "units": "%"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict raw counting observations",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "cpu",
+      "specialistExtension": null,
+      "nativeExtension": "Check both event counting and sampling access, raw count and time-running percentage. The CPU runner attempts these separately; unavailable is not zero.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — cpu",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1591,17 +2884,39 @@
       "prerequisites": [
         60
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Identify expensive call paths and interpret width."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Checksum stack samples",
+          "default": 55,
+          "min": 0,
+          "max": 80,
+          "units": "samples"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict collector inclusive width (%)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "cpu",
+      "specialistExtension": null,
+      "nativeExtension": "A supported perf sample recording can be folded by call path and rendered with a permission-cleared tool. The runner captures a real report only when successful; do not draw a native flame graph from the model.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — cpu",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1617,17 +2932,38 @@
       "prerequisites": [
         61
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Use ftrace to reconstruct a scheduler wait."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Wake timestamp",
+          "default": 8,
+          "min": 1,
+          "max": 30,
+          "units": "logical ms"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "local-native-extension"
+      ],
+      "supportedTargets": [
+        "browser",
+        "specialized Linux extension (unverified)"
+      ],
+      "acceptanceChecks": [
+        "Predict blocked interval (ms)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": null,
+      "specialistExtension": "trace-sched",
+      "nativeExtension": "Check available scheduler tracepoint formats and permission on an owned host. Filter only the lab task and record wake/switch events and loss; use the same time base.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "mechanism-specific capture pending",
+        "nativeRunner": "specialist extension runner — trace-sched (unverified on target)",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1643,17 +2979,38 @@
       "prerequisites": [
         62
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Compare tracepoint and dynamic probe."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Internal function hits",
+          "default": 7,
+          "min": 0,
+          "max": 12,
+          "units": "events"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "local-native-extension"
+      ],
+      "supportedTargets": [
+        "browser",
+        "specialized Linux extension (unverified)"
+      ],
+      "acceptanceChecks": [
+        "Predict internal-probe missing count",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": null,
+      "specialistExtension": "bpf-probe",
+      "nativeExtension": "Verify tracepoint fields and dynamic-probe symbols on the exact owned lab binary; record kernel and compiler revision. If tools/access unavailable use model; do not alter host trace permissions.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "mechanism-specific capture pending",
+        "nativeRunner": "specialist extension runner — bpf-probe (unverified on target)",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1669,17 +3026,38 @@
       "prerequisites": [
         63
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Build a bounded bpftrace histogram and validate its denominator."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "4–8 ms bucket",
+          "default": 7,
+          "min": 0,
+          "max": 10,
+          "units": "records"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "local-native-extension"
+      ],
+      "supportedTargets": [
+        "browser",
+        "specialized Linux extension (unverified)"
+      ],
+      "acceptanceChecks": [
+        "Predict last bucket count",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": null,
+      "specialistExtension": "bpf-histogram",
+      "nativeExtension": "With authorized bpftrace, choose a supported event pair for the owned lab process; restrict to its PID, use finite workload, bound map entries and validate histogram denominator against completed records. No privileged probe is run by default.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "mechanism-specific capture pending",
+        "nativeRunner": "specialist extension runner — bpf-histogram (unverified on target)",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1695,17 +3073,40 @@
       "prerequisites": [
         64
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Vary scope and report overhead and drops."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Events per request",
+          "default": 8,
+          "min": 0,
+          "max": 30,
+          "units": "events"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native",
+        "local-native-extension"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict dropped events",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "clock",
+      "specialistExtension": "trace-sched",
+      "nativeExtension": "Use exact same workload unobserved and with scoped observation, interleave repeats and record loss/overrun. Native clock bracket probe illustrates measurement overhead but is not trace overhead.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — clock + specialist extension",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1721,17 +3122,39 @@
       "prerequisites": [
         65
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Specify mix, arrivals, distribution and success."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Large records",
+          "default": 25,
+          "min": 0,
+          "max": 100,
+          "units": "records"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict total payload bytes",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "checksum",
+      "specialistExtension": null,
+      "nativeExtension": "Specify input seed, sizes, arrivals and checksum success before timing. The native collector records exact input, command, outputs and units for each run.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — checksum",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1747,17 +3170,39 @@
       "prerequisites": [
         66
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Count bytes moved per successful record."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Full copies per record",
+          "default": 1,
+          "min": 0,
+          "max": 5,
+          "units": "copies"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict edited copied bytes",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "copy",
+      "specialistExtension": null,
+      "nativeExtension": "Compare logical bytes copied and exact output checksum. Inspect generated source instructions; compiler may remove intermediate copies. Timing is not direct memory bus traffic.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — copy",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1773,17 +3218,39 @@
       "prerequisites": [
         67
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Compare churn, retained memory and latency."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Retained pool slots",
+          "default": 8,
+          "min": 1,
+          "max": 64,
+          "units": "slots"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict pool retained bytes",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "memory",
+      "specialistExtension": null,
+      "nativeExtension": "Track live scratch buffers and allocator retention/RSS separately. A bounded native mapping probe illustrates fault/residency phases but does not instrument allocator churn.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — memory",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1799,17 +3266,39 @@
       "prerequisites": [
         68
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Quantify throughput and first-item wait."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Batch records",
+          "default": 4,
+          "min": 1,
+          "max": 8,
+          "units": "records"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict total service at chosen batch size",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "queue",
+      "specialistExtension": null,
+      "nativeExtension": "In a bounded queue experiment, timestamp arrival and dispatch of each batch; compare same arrivals and correct outputs, and account for the first record’s added wait.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — queue",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1825,17 +3314,37 @@
       "prerequisites": [
         69
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Include invalidation, hit rate and memory cost."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Cache hits",
+          "default": 70,
+          "min": 0,
+          "max": 100,
+          "units": "lookups"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model"
+      ],
+      "supportedTargets": [
+        "browser",
+        "specialized Linux extension (unverified)"
+      ],
+      "acceptanceChecks": [
+        "Predict cache logical cost",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": null,
+      "specialistExtension": null,
+      "nativeExtension": "Verify cache keys and invalidation under repeated inputs including updates; record hits, misses, correct outputs and retained bytes before timing. A cache model is not native evidence.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "mechanism-specific capture pending",
+        "nativeRunner": "extension instructions; unverified",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1851,17 +3360,39 @@
       "prerequisites": [
         70
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Locate throughput plateau and queue growth."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Worker count",
+          "default": 3,
+          "min": 1,
+          "max": 12,
+          "units": "workers"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict chosen backlog",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "pipeline-workers",
+      "specialistExtension": null,
+      "nativeExtension": "Sweep fixed work using the native scale probe; it shows worker overhead and verified throughput by element count, not the application’s shared output capacity.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — pipeline-workers",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1877,17 +3408,39 @@
       "prerequisites": [
         71
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Partition slow requests by wait reason."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Queue-attributed slow requests",
+          "default": 3,
+          "min": 0,
+          "max": 5,
+          "units": "requests"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict internal wait share of slow (%)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "pipeline",
+      "specialistExtension": null,
+      "nativeExtension": "Compare actual per-request queue versus elapsed worker intervals, then choose a separate discriminator for internal CPU or blocking.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — pipeline",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1903,17 +3456,39 @@
       "prerequisites": [
         72
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Use held-out inputs and locate the new bottleneck."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Held-out large records",
+          "default": 60,
+          "min": 0,
+          "max": 100,
+          "units": "records"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict held-out improvement (cost units)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "cpu",
+      "specialistExtension": null,
+      "nativeExtension": "Keep a held-out input set distinct from tuning. Check all outputs, normalize by successful records, and rerun both variants with the held-out set and recorded conditions.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — cpu",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1929,17 +3504,39 @@
       "prerequisites": [
         73
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Reconcile process, cgroup and host views."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Collector RSS",
+          "default": 200,
+          "min": 50,
+          "max": 500,
+          "units": "MiB"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict cgroup memory (MiB)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "survey",
+      "specialistExtension": null,
+      "nativeExtension": "Inspect process RSS, host and cgroup readings, with current cgroup scope. The read-only native survey does not adjust constraints.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — survey",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1955,17 +3552,39 @@
       "prerequisites": [
         74
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Distinguish throttling and runnable delay."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "CPU quota per period",
+          "default": 50,
+          "min": 10,
+          "max": 100,
+          "units": "CPU ms"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict modeled throttled remainder (ms)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "survey",
+      "specialistExtension": null,
+      "nativeExtension": "Read quota and throttling deltas in your own cgroup. Apply a quota only inside an authorized disposable user scope/cgroup; do not alter shared host settings.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — survey",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -1981,17 +3600,39 @@
       "prerequisites": [
         75
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Relate pressure and bounded workload latency."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Memory budget",
+          "default": 96,
+          "min": 32,
+          "max": 200,
+          "units": "MiB"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict unmet demand (MiB)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "survey",
+      "specialistExtension": null,
+      "nativeExtension": "Read own cgroup pressure and events, allocate only a small bounded workload, compare stall signals and latency. No artificial host memory exhaustion.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — survey",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -2007,17 +3648,39 @@
       "prerequisites": [
         76
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Vary one competing resource at a time."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Competing storage demand",
+          "default": 5,
+          "min": 0,
+          "max": 10,
+          "units": "units/tick"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict shared unserved units",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "cpu",
+      "specialistExtension": null,
+      "nativeExtension": "On an owned isolated test machine, vary only one small competing workload and record both progress streams. Do not induce resource exhaustion on a shared host.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — cpu",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -2033,17 +3696,39 @@
       "prerequisites": [
         77
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Identify exposed VM scheduling delays."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Guest on-CPU",
+          "default": 50,
+          "min": 0,
+          "max": 70,
+          "units": "ms"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict guest non-CPU in scheduled window",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "survey",
+      "specialistExtension": null,
+      "nativeExtension": "In an authorized VM, compare guest CPU accounting/steal with accessible host scheduler metrics. Host evidence is required for host attribution; do not infer invisible scheduling.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — survey",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -2059,17 +3744,39 @@
       "prerequisites": [
         78
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Find highest load meeting the service target."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Offered rate",
+          "default": 12,
+          "min": 1,
+          "max": 20,
+          "units": "records/s"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict chosen loss percentage",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "pipeline",
+      "specialistExtension": null,
+      "nativeExtension": "Sweep bounded offered arrival intervals at fixed mix and loss/latency target. The queue runner gives three raw requests; long-run capacity verification is a separate controlled study.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — pipeline",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -2085,17 +3792,37 @@
       "prerequisites": [
         79
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Compare cost per successful request at matched quality."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Plan B cost per hour",
+          "default": 140,
+          "min": 20,
+          "max": 300,
+          "units": "cost units"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model"
+      ],
+      "supportedTargets": [
+        "browser",
+        "specialized Linux extension (unverified)"
+      ],
+      "acceptanceChecks": [
+        "Predict B cost per 1000 successes",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": null,
+      "specialistExtension": null,
+      "nativeExtension": "Use your actual billed interval and successful work at matched service quality. Model cost units are fictional, never actual cloud pricing or authorization to make paid purchases.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "mechanism-specific capture pending",
+        "nativeRunner": "extension instructions; unverified",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -2111,17 +3838,39 @@
       "prerequisites": [
         80
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Compare workers and second instance at equal offered load."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Total workers",
+          "default": 6,
+          "min": 2,
+          "max": 20,
+          "units": "workers"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict two-instance completion rate",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "scale",
+      "specialistExtension": null,
+      "nativeExtension": "Compare one vs two owned instances at equal aggregate offered load and success contract. Observe shared stage counters; cloud provisioning is opt-in only. Use fixed-work local scale probe for a related worker comparison.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — scale",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -2137,17 +3886,39 @@
       "prerequisites": [
         81
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Replay burst and reduced-capacity interval."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Normal capacity",
+          "default": 12,
+          "min": 8,
+          "max": 24,
+          "units": "records/s"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict backlog after interval 5",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "queue",
+      "specialistExtension": null,
+      "nativeExtension": "Replay a bounded captured burst on an owned test workload, record offered and completed counts and backlog recovery. A real reduced-capacity interval requires isolated controls.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — queue",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -2163,17 +3934,39 @@
       "prerequisites": [
         82
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Test whether the improved loop lies on the critical path."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "New loop duration",
+          "default": 3,
+          "min": 1,
+          "max": 50,
+          "units": "logical ms"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict after latency (ms)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "cpu",
+      "specialistExtension": null,
+      "nativeExtension": "Match output and actual loop source; then trace request critical-path intervals independently. The CPU probe compares computational variants but not the complete service.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — cpu",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -2189,17 +3982,39 @@
       "prerequisites": [
         83
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Distinguish live data, allocator retention and file cache."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Allocator retained",
+          "default": 60,
+          "min": 0,
+          "max": 150,
+          "units": "MiB"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict after total MiB",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "memory",
+      "specialistExtension": null,
+      "nativeExtension": "Record live allocations, RSS and file/anonymous residency over repeated matched bursts. The mapping probe focuses on first-touch faults, not an allocator leak detector.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — memory",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -2215,17 +4030,39 @@
       "prerequisites": [
         84
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Discriminate scheduling, locks and false sharing."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Observed lock wait",
+          "default": 11,
+          "min": 0,
+          "max": 17,
+          "units": "logical ms"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict executing interval (ms)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "sharing",
+      "specialistExtension": null,
+      "nativeExtension": "Verify core placement and line size, inspect lock wait separately from atomic-counter results, and compare matched work.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — sharing",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -2241,17 +4078,39 @@
       "prerequisites": [
         85
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Separate durability, writeback and saturation."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Sync extra time",
+          "default": 15,
+          "min": 0,
+          "max": 60,
+          "units": "logical ms"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict record 4 service (ms)",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "storage",
+      "specialistExtension": null,
+      "nativeExtension": "Use actual write and sync boundaries on disposable files, then correlate device/dirty observations at fixed durability.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — storage",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -2267,17 +4126,39 @@
       "prerequisites": [
         86
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Find the first growing queue."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Client consumption",
+          "default": 2,
+          "min": 1,
+          "max": 8,
+          "units": "records/tick"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict client backlog after tick 5",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "network",
+      "specialistExtension": null,
+      "nativeExtension": "Start from bounded local echo RTT, then on owned endpoints measure each stage queue separately. Do not infer external link bottlenecks from local timings.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — network",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -2293,17 +4174,38 @@
       "prerequisites": [
         87
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Reconcile query plan, CPU, memory and I/O."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Matching rows",
+          "default": 200,
+          "min": 1,
+          "max": 1000,
+          "units": "rows"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "local-native-extension"
+      ],
+      "supportedTargets": [
+        "browser",
+        "specialized Linux extension (unverified)"
+      ],
+      "acceptanceChecks": [
+        "Predict index path cost",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": null,
+      "specialistExtension": "postgres-plan",
+      "nativeExtension": "Use only a disposable PostgreSQL database you own. Create a small synthetic telemetry table, verify result count, compare EXPLAIN (ANALYZE, BUFFERS) with the same query and record host CPU/memory/I/O. No server is provisioned automatically.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "mechanism-specific capture pending",
+        "nativeRunner": "specialist extension runner — postgres-plan (unverified on target)",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -2319,17 +4221,39 @@
       "prerequisites": [
         88
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Compare buffering, batching and admission control."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Admission buffer",
+          "default": 12,
+          "min": 1,
+          "max": 18,
+          "units": "records"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict bounded rejections",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "pipeline-workers",
+      "specialistExtension": null,
+      "nativeExtension": "Replay the same bounded burst with each policy, reconcile rejected and completed records, and report latency for successful requests. Existing FIFO capture has no admission rejection.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — pipeline-workers",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
@@ -2345,17 +4269,39 @@
       "prerequisites": [
         89
       ],
-      "status": "planned",
-      "editableInputs": [],
-      "evidenceTypes": [],
-      "supportedTargets": [],
-      "acceptanceChecks": [
-        "Diagnose a hidden change, test explanations and defend a fix."
+      "status": "released",
+      "editableInputs": [
+        {
+          "name": "Output capacity (intervention)",
+          "default": 12,
+          "min": 4,
+          "max": 16,
+          "units": "records/tick"
+        }
       ],
+      "evidenceTypes": [
+        "deterministic-analytical-model",
+        "related-archived-native",
+        "related-local-native"
+      ],
+      "supportedTargets": [
+        "browser",
+        "Linux capability-dependent native probe"
+      ],
+      "acceptanceChecks": [
+        "Predict intervention output backlog at final tick",
+        "Editable bounded model produces valid units and rows",
+        "Independent diagnosis has feedback for each option",
+        "Model assumptions and actual evidence distinguished",
+        "Native path and limitations visible"
+      ],
+      "nativePath": "pipeline",
+      "specialistExtension": null,
+      "nativeExtension": "On an owned test system, plan a bounded intervention only after examining stage queues. Archive the original and changed workload, input, raw event times, success counts and conditions; report what remains unverified. The native pipeline archives provide independent output-delay configurations at identical scheduled arrivals; compare raw stage boundaries and acknowledge order/host variation.",
       "verification": {
-        "browser": "planned",
-        "capture": "pending",
-        "nativeRunner": "planned",
+        "browser": "implemented",
+        "capture": "related archive — Linux x86_64",
+        "nativeRunner": "related probe — pipeline",
         "physicalPi5": "untested",
         "pico2": "untested",
         "milkVDuo": "untested"
